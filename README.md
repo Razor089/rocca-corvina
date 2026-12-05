@@ -23,9 +23,9 @@ Hai già un interprete Glulx (Gargoyle, Lectrote, Spatterlight)? Nella release t
 
 ## Cosa c'è nel gioco
 
-- **Creazione del personaggio 2024:** 6 specie, 7 classi (Barbaro, Chierico, Guerriero, Ladro, Mago, Paladino, Artefice) dal 1° al 3° livello con sottoclasse, 5 background con talenti d'origine.
+- **Creazione del personaggio 2024:** 6 specie, 7 classi (Barbaro, Chierico, Guerriero, Ladro, Mago, Paladino, Artefice) dal 1° al 6° livello con 4 sottoclassi ciascuna (28 in tutto), 5 background con talenti d'origine.
 - **Combattimento a turni:** iniziativa, azione / azione bonus / reazione, distanze, attacchi di opportunità, padronanza d'armi, condizioni, concentrazione, tiri contro la morte.
-- **28 incantesimi**, prove di abilità, furtività, dialoghi, un enigma, una trappola e un boss.
+- **33 incantesimi** (fino al 3° livello), prove di abilità, furtività, dialoghi, un enigma, una trappola e un boss.
 
 Scrivi `AIUTO` nel gioco per tutti i comandi.
 
