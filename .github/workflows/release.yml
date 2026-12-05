@@ -75,6 +75,10 @@ jobs:
           cd lt
           git checkout "$LECTROTE_COMMIT"
           git submodule update --init --depth 1
+          # Gli script npm di Lectrote sono per bash: su Windows npm userebbe cmd.exe
+          if [ "$RUNNER_OS" = "Windows" ]; then
+            npm config set script-shell "$(cygpath -w "$(command -v bash)")"
+          fi
           npm install --no-audit --no-fund
           mkdir -p roccagame
           cp -r ../lectrote/. roccagame/
