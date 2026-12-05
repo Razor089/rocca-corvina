@@ -252,7 +252,7 @@
             print "Punizione divina: la tua arma si accende di luce sacra! "; MostraDadi(sn2, 8, 40);
             print " = ", smite, " radianti. ";
             b = b + DamageMonster(tgt, smite, DT_RADIANTE, crit);
-            print "(Totale del colpo: ", b, " danni.)";
+            if (deadflag == 0) print "(Totale del colpo: ", b, " danni.)";
             new_line;
             DopoPunizione();
         }

@@ -184,8 +184,9 @@ Class Stanza
     if (turns_in_room >= 2) WaryAngry(m);
 ];
 
-[ WaryGreeting  m;
+[ WaryGreeting  m o;
     m = WaryHere();
+    objectloop (o ofclass Mostro) if (o in location && o has guardingo && o.soc_saluto) { m = o; break; }
     if (m == 0 || m has ignaro) return;
     if (m.soc_saluto) { new_line; print (string) m.soc_saluto; new_line; }
     print "(Puoi PARLARE, INTIMIDIRE, PERSUADERE, INGANNARE";
