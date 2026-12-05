@@ -1,0 +1,146 @@
+# Compila l'avventura e pubblica una release con le app per Windows e macOS.
+# Si avvia creando un tag "vX.Y.Z" (git tag v1.0.0 && git push origin v1.0.0)
+# oppure a mano dalla scheda Actions (in quel caso crea solo gli artefatti).
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  INFORM6_TAG: v6.44
+  LECTROTE_COMMIT: a7ce3015ee1a250d62690baae1e4ca23453aae05
+
+jobs:
+  compile:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Compila il compilatore Inform 6
+        run: |
+          git clone --depth 1 --branch "$INFORM6_TAG" https://github.com/DavidKinder/Inform6.git /tmp/inform6
+          cc -O2 -o /tmp/inform6/inform6 /tmp/inform6/*.c
+
+      - name: Compila l'avventura
+        run: |
+          /tmp/inform6/inform6 -G -Cu '$DICT_WORD_SIZE=12' +language_name=italian \
+            +include_path=src/,lib/inform611/,lib/infit25/ src/rocca.inf rocca.ulx
+          test -s rocca.ulx
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rocca-ulx
+          path: rocca.ulx
+
+  package:
+    needs: compile
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            target: win32-x64
+            label: windows
+          - os: macos-latest
+            target: darwin-universal
+            label: macos
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: rocca-ulx
+          path: build
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Prepara Lectrote con il gioco incorporato
+        run: |
+          git clone https://github.com/erkyrath/lectrote.git lt
+          cd lt
+          git checkout "$LECTROTE_COMMIT"
+          git submodule update --init --depth 1
+          npm install --no-audit --no-fund
+          mkdir -p roccagame
+          cp -r ../lectrote/. roccagame/
+          cp ../build/rocca.ulx roccagame/rocca.ulx
+          # Su Windows electron-packager è un file .cmd
+          if [ "$RUNNER_OS" = "Windows" ]; then
+            python - <<'EOF'
+          s = open('makedist.py').read()
+          s = s.replace("cmd = 'node_modules/.bin/electron-packager'",
+                        "cmd = os.path.join('node_modules', '.bin', 'electron-packager.cmd')")
+          open('makedist.py', 'w').write(s)
+          EOF
+            grep -n "electron-packager" makedist.py
+          fi
+
+      - name: Costruisci l'app
+        working-directory: lt
+        run: python makedist.py --game roccagame -b ${{ matrix.target }}
+
+      - name: Firma ad-hoc (macOS)
+        if: runner.os == 'macOS'
+        working-directory: lt/dist/RoccaCorvina-${{ matrix.target }}
+        run: |
+          codesign --force --deep --sign - RoccaCorvina.app
+          codesign --verify --deep RoccaCorvina.app
+
+      - name: Crea lo zip
+        run: |
+          VER="${GITHUB_REF_NAME}"
+          [[ "$VER" == v* ]] || VER="dev"
+          NAME="RoccaCorvina-${VER}-${{ matrix.label }}"
+          mkdir -p out
+          cp README-GIOCATORI.txt "lt/dist/RoccaCorvina-${{ matrix.target }}/LEGGIMI.txt"
+          if [ "$RUNNER_OS" = "macOS" ]; then
+            ditto -c -k --sequesterRsrc --keepParent "lt/dist/RoccaCorvina-${{ matrix.target }}" "out/${NAME}.zip"
+          else
+            (cd lt/dist && 7z a -tzip "../../out/${NAME}.zip" "RoccaCorvina-${{ matrix.target }}" > /dev/null)
+          fi
+          ls -la out
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: app-${{ matrix.label }}
+          path: out/*.zip
+
+  release:
+    needs: package
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+
+      - name: Prepara i file
+        run: |
+          mkdir -p files
+          cp artifacts/app-*/*.zip files/
+          cp artifacts/rocca-ulx/rocca.ulx "files/RoccaCorvina-${GITHUB_REF_NAME}.ulx"
+          ls -la files
+
+      - uses: softprops/action-gh-release@v2
+        with:
+          name: Le Segrete di Rocca Corvina ${{ github.ref_name }}
+          body_path: docs/NOTE-RELEASE.md
+          files: files/*
+          make_latest: true
