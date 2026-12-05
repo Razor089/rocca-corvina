@@ -207,7 +207,7 @@ Object impiastro "impiastro di erbe"
          Use, Eat, Rub:
            if (in_combat) { if (~~UseAction()) rtrue; }
            remove self;
-           n = Roll(2, 4) + 2;
+           n = TiraMostra(2, 4, 2);
            HealPlayer(n);
            print "Spalmi l'impiastro sulle ferite: brucia, poi dà sollievo. +", n, " PF (", (PrintHP) 0, ").^";
            AfterCombatCommand(); rtrue;
@@ -229,7 +229,7 @@ Object pozzo_obj "pozzo" giardino
                "Raggiungi il fondo, afferri la fiala d'argento e risali con fatica. Fatto!";
            }
            print "La pietra è troppo scivolosa: cadi sul fondo fangoso! ";
-           PlayerTakeDamage(Roll(1, 6), DT_CONTUNDENTE);
+           PlayerTakeDamage(TiraMostra(1, 6, 0), DT_CONTUNDENTE);
            if (p_hp > 0) { move fiala_argento to player; "^Ammaccato, recuperi comunque la fiala e risali."; }
            rtrue;
          Search: <<Examine self>>;
@@ -621,9 +621,9 @@ Mostro malvo "Fratello Malvo" sigillo_sala
            if (self.mused2 == 0) {
                self.mused2 = 1;
                print "punta l'indice verso di te: un raggio verde e nauseabondo (Raggio di infermità)! ";
-               if (PlayerSave(COS, 12, 0, DT_VELENO)) { print "Resisti alla nausea. "; PlayerTakeDamage(Roll(2, 6) / 2, DT_VELENO); }
+               if (PlayerSave(COS, 12, 0, DT_VELENO)) { print "Resisti alla nausea. "; PlayerTakeDamage(TiraMostra(2, 6, 0) / 2, DT_VELENO); }
                else {
-                   PlayerTakeDamage(Roll(2, 6), DT_VELENO);
+                   PlayerTakeDamage(TiraMostra(2, 6, 0), DT_VELENO);
                    if (p_hp > 0) { p_cond = p_cond | PC_AVVELENATO; poison_t = 2; print "Sei AVVELENATO fino alla fine del tuo prossimo turno!"; }
                }
                new_line; rtrue;

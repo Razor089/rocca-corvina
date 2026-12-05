@@ -270,7 +270,7 @@ Class Trappola
     t.risolta = 1;
     if (PlayerSave(t.ts_car, t.cd_ts, 0, 0)) print "Ti scansi appena in tempo.^";
     else {
-        n = Roll(t.dmg_n, t.dmg_d);
+        n = TiraMostra(t.dmg_n, t.dmg_d, 0);
         PlayerTakeDamage(n, t.dmg_t); new_line;
         if (deadflag) rtrue;
         if (t.cd_veleno && p_hp > 0 && (~~PlayerSave(COS, t.cd_veleno, 0, DT_VELENO))) {
@@ -335,7 +335,7 @@ Class AcquaSanta
            t_attacked = 1;
            if (tgt hasnt nonmorto) { print "Si infrange innocua: ", (the) tgt, " non è un non morto.^"; return; }
            if (MonsterSave(tgt, DES, 8 + AbilMod(DES) + ProfBonus(), 0)) { print "La schiva!^"; return; }
-           n = Roll(2, 8);
+           n = TiraMostra(2, 8, 0);
            print "L'acqua sfrigola sulla carne morta! ";
            DamageMonster(tgt, n, DT_RADIANTE, 0); new_line;
        ],
