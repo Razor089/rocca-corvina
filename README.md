@@ -27,7 +27,7 @@ Hai già un interprete Glulx (Gargoyle, Lectrote, Spatterlight)? Nella release t
 - **Combattimento a turni:** iniziativa, azione / azione bonus / reazione, distanze, attacchi di opportunità, padronanza d'armi, condizioni, concentrazione, tiri contro la morte.
 - **33 incantesimi** (fino al 3° livello), prove di abilità, furtività, dialoghi, un enigma, una trappola e un boss.
 
-Scrivi `AIUTO` nel gioco per tutti i comandi.
+Scrivi `AIUTO` nel gioco per tutti i comandi e `INFO <argomento>` per sapere cosa fa un privilegio, un incantesimo o una regola.
 
 ## Per sviluppatori
 

@@ -48,7 +48,8 @@ La cartella `lib` contiene la libreria 6/11 e INFIT 2.5 (vedi `lib/README.md`), 
 | `dnd_actions.h` | Azioni del PG: attacco con armi, padronanze, azioni standard, privilegi di classe e di specie |
 | `dnd_spells.h` | Classe `Incantesimo`, slot, comando `LANCIA`, 28 incantesimi (altri 5 in `dnd_sottoclassi.h`) |
 | `dnd_char.h` | Creazione del personaggio, scheda, riposi |
-| `dnd_sottoclassi.h` | Livelli 1-6, le 28 sottoclassi, Attacco extra, slot fino al 3° livello, 5 incantesimi di 2°-3° livello. Costanti per l'avventura: `LIVELLO_INIZIALE` (livello di partenza) e `TRAG_L2`…`TRAG_L6` (traguardi per livello) |
+| `dnd_sottoclassi.h` | Livelli 1-6, le 28 sottoclassi, Attacco extra, slot fino al 3° livello, 5 incantesimi di 2°-3° livello. Costanti per l'avventura: `LIVELLO_INIZIALE` (livello di partenza), `AVANZAMENTO` (0 traguardi, 1 tappe, 2 fisso) e `TRAG_L2`…`TRAG_L6` (traguardi per livello). Tappe: proprietà `livello_su` di stanze (1 all'arrivo, 2 quando superata), mostri e oggetti, o la routine `SaliDiLivello()`; `traguardi` di una stanza ne regola il valore |
+| `dnd_info.h` | Comando `INFO`: voci su caratteristiche, abilità, regole, condizioni, privilegi, sottoclassi, specie, talenti, padronanze, più incantesimi ed equipaggiamento |
 | `dnd_mondo.h` | Kit generico per costruire avventure: classi `Stanza`, `Porta`, `Trappola`, `Forziere`, `Monete`, `AcquaSanta`, `FuocoAlchimista`, mostri guardinghi/dormienti/pacifici, sistema sociale, equipaggiamento base, `Victory()` |
 | `dnd_main.h` | Ciclo di gioco generico: riga di stato, `TimePasses`, `GamePreRoutine`, verbi d'uso (usa, scassina, spezza, parla, paga, aiuto) |
 | `dnd_grammar.h` | Grammatica italiana del motore (va incluso dopo `ItalianG`) |
