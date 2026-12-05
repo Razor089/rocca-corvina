@@ -41,6 +41,8 @@ Class Mostro
                ".";
            }
            if (self has guardingo) rfalse;
+           if (self has dormiente) { new_line; print (The) self, " è immobile e non dà segni di vita.^"; rtrue; }
+           if (self has pacifico) { new_line; print (The) self, " è qui.^"; rtrue; }
            if (self has ignaro && location ~= last_room) rtrue;
            new_line; print (The) self;
            if (self.mcond & MC_PRIVOSENSI) print " giace a terra, profondamente addormentat", (genderandnumber) self;
