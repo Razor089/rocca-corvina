@@ -60,12 +60,13 @@ Include "dnd_world.h";
     spaces width;
     MoveCursor(1, 2);
     print (name) location;
-    if (width > 64 && p_class) {
-        MoveCursor(1, width - 36);
+    if (width > 70 && p_class) {
+        MoveCursor(1, width - 42);
         print "PF ", p_hp, "/", p_maxhp;
         if (p_temphp) print "+", p_temphp;
         print "  CA ", PlayerAC(), "  Liv ", p_level;
         if (in_combat) print "  [COMBATTIMENTO]";
+        else if (sneaking) print "  [FURTIVO]";
     }
     MainWindow();
 ];
@@ -184,7 +185,7 @@ Include "dnd_world.h";
     "Qui non ci sono scale da salire.";
 ];
 
-[ TalkToSub; if (TalkGoblinsSub()) rtrue; print_ret (The) noun, " non ha niente da dirti."; ];
+[ TalkToSub; if (TalkGoblinsSub()) rtrue; if (noun == 0) "Qui non c'è nessuno con cui parlare."; print_ret (The) noun, " non ha niente da dirti."; ];
 [ BribeSub; if (BribeGoblins()) rtrue; "Nessuno qui accetta il tuo denaro."; ];
 
 [ PickLockSub;
@@ -316,12 +317,25 @@ Verb 'riposa' 'riposati' 'riposo'
 Extend 'dormi' replace
     *                                   -> LongRest;
 
-Verb 'intimidisci' 'minaccia'           * creature -> Intimidate;
-Verb 'persuadi' 'convinci'              * creature -> Persuade;
-Verb 'inganna' 'imbroglia'              * creature -> Deceive;
+Verb 'intimidisci' 'minaccia' 'intimidire' 'intimidirli' 'intimidiscili' 'minacciali' 'minacciare'
+    *                                   -> Intimidate
+    * creature                          -> Intimidate;
+Verb 'persuadi' 'convinci' 'persuadere' 'persuaderli' 'persuadili' 'convincere' 'convincerli' 'convincili'
+    *                                   -> Persuade
+    * creature                          -> Persuade;
+Verb 'inganna' 'imbroglia' 'ingannare' 'ingannarli' 'ingannali' 'imbrogliali'
+    *                                   -> Deceive
+    * creature                          -> Deceive;
+Verb 'pagare' 'pagarli' 'pagali' 'corrompi' 'corrompere' 'corromperli'
+    *                                   -> Bribe
+    * creature                          -> Bribe;
+Verb 'parlare' 'parlargli' 'parlagli' 'parlaci'
+    *                                   -> TalkTo
+    * 'a'/'ad'/'al'/'allo'/'alla'/'ai'/'agli'/'alle'/'con'/'col' creature -> TalkTo;
 Extend 'parla' first
     * 'a'/'ad'/'al'/'allo'/'alla'/'ai'/'agli'/'alle'/'con'/'col' creature -> TalkTo;
 Extend only 'paga' first
+    *                                   -> Bribe
     * creature                          -> Bribe
     * 'il'/'i' creature                 -> Bribe;
 Extend only 'scassina' first

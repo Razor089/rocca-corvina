@@ -23,6 +23,11 @@ Class Stanza
 ! ==================================================================
 !  Prova di Furtività all'arrivo in un luogo con nemici
 ! ==================================================================
+[ StealthArmorAdv  o;
+    objectloop (o in player) if (o ofclass Armatura && o has worn && (o.ca_tipo == 3 || o == corazza_scaglie)) return -1;
+    return 0;
+];
+
 [ ArrivalStealth  o best tot adv n;
     objectloop (o ofclass Mostro)
         if (o in location && o has ostile && o.mhp > 0) { n++; if (o.mpp > best) best = o.mpp; }
@@ -31,8 +36,7 @@ Class Stanza
         objectloop (o ofclass Mostro) if (o in location && o has ostile) give o ~ignaro;
         return;
     }
-    objectloop (o in player) if (o ofclass Armatura && o has worn && o.ca_tipo == 3) adv = -1;
-    if (corazza_scaglie in player && corazza_scaglie has worn) adv = -1;
+    adv = StealthArmorAdv();
     print "^Avanzi furtivamente... ";
     tot = CheckRoll(SK_FURTIVITA, adv);
     if (tot >= best) {
@@ -248,6 +252,18 @@ Stanza refettorio "Refettorio"
        ],
        arrival [  o;
            if (goblins_talked) return;
+           if (~~GoblinsWary()) return;
+           if (sneaking) {
+               print "^Due goblin sono chini sul tavolo, assorti in una partita a dadi. Avanzi senza fare rumore... ";
+               if (CheckRoll(SK_FURTIVITA, StealthArmorAdv()) >= 9) {
+                   give goblin_grasso ignaro; give goblin_smilzo ignaro;
+                   print " Non si sono accorti di te! Puoi coglierli di sorpresa (ATTACCA), sgattaiolare oltre
+                          verso nord, oppure farti avanti e parlare (INTIMIDISCI, PERSUADI, INGANNA, PAGA).^";
+                   return;
+               }
+               print " Uno sgabello scricchiola sotto il tuo piede.^";
+           }
+           give goblin_grasso ~ignaro; give goblin_smilzo ~ignaro;
            objectloop (o ofclass Mostro) if (o in self && o has guardingo) {
                print "^I due goblin balzano in piedi rovesciando i dadi. Quello grasso brandisce un coltellaccio:
                       ~Ehi! Chi sei? Grisk non ha detto niente di visite!~^
@@ -257,6 +273,7 @@ Stanza refettorio "Refettorio"
        ],
        room_turn [  o;
            if (goblins_talked || in_combat) return;
+           if (goblin_grasso has ignaro) { turns_in_room = 0; return; }
            if (turns_in_room < 2) return;
            objectloop (o ofclass Mostro) if (o in self && o has guardingo) {
                print "^~Basta chiacchiere!~ ringhia il goblin grasso. I due si lanciano su di te!^";
@@ -316,15 +333,33 @@ Mostro goblin_smilzo "goblin smilzo" refettorio
     if (refettorio.done == 0) { refettorio.done = 1; AddTriumph(); }
 ];
 
+! Con i verbi senza complemento ("intimidirli") il bersaglio sono i goblin
+[ SocialTarget  o;
+    if (noun ofclass Mostro) return noun;
+    objectloop (o ofclass Mostro) if (o in location && o has guardingo) return o;
+    return 0;
+];
+
+! Se i goblin non ti avevano notato, ora ti vedono (resta guardinghi)
+[ RevealToGoblins;
+    if (goblin_grasso has ignaro || goblin_smilzo has ignaro) {
+        give goblin_grasso ~ignaro; give goblin_smilzo ~ignaro;
+        print "Esci dall'ombra. I due goblin balzano in piedi, rovesciando i dadi! ";
+    }
+];
+
 [ TalkGoblinsSub;
     if (~~GoblinsWary()) rfalse;
+    RevealToGoblins();
     "~Parla in fretta, umano!~ (Prova con INTIMIDISCI GOBLIN, PERSUADI GOBLIN, INGANNA GOBLIN o PAGA GOBLIN.)";
 ];
 
 [ IntimidateSub;
-    if (~~(noun ofclass Mostro)) "Non serve.";
+    noun = SocialTarget();
+    if (noun == 0) "Con chi?";
     if (in_combat) "Non è il momento delle parole!";
     if (noun has guardingo) {
+        RevealToGoblins();
         print "Ti pianti davanti a loro e li fissi negli occhi. ";
         if (SkillCheck(SK_INTIMIDIRE, 13, (p_cond & PC_IRA) ~= 0 || p_class == CL_BARBARO)) { GoblinsPacified(1); rtrue; }
         print "~Ah! Ci vuole ben altro!~^"; MakeGroupHostile(noun); rtrue;
@@ -333,9 +368,11 @@ Mostro goblin_smilzo "goblin smilzo" refettorio
 ];
 
 [ PersuadeSub;
-    if (~~(noun ofclass Mostro)) "Non serve.";
+    noun = SocialTarget();
+    if (noun == 0) "Con chi?";
     if (in_combat) "Non è il momento delle parole!";
     if (noun has guardingo) {
+        RevealToGoblins();
         print "Alzi le mani in segno di pace e proponi di parlarne. ";
         if (SkillCheck(SK_PERSUASIONE, 15, 0)) { GoblinsPacified(2); rtrue; }
         print "~Bella storia. Peccato che Grisk ci paghi per bucare chi entra.~^"; MakeGroupHostile(noun); rtrue;
@@ -344,9 +381,11 @@ Mostro goblin_smilzo "goblin smilzo" refettorio
 ];
 
 [ DeceiveSub;
-    if (~~(noun ofclass Mostro)) "Non serve.";
+    noun = SocialTarget();
+    if (noun == 0) "Con chi?";
     if (in_combat) "Non è il momento delle parole!";
     if (noun has guardingo) {
+        RevealToGoblins();
         print "~Mi manda Fratello Malvo~ dici con aria seccata. ~E non ha tempo da perdere.~ ";
         if (SkillCheck(SK_INGANNO, 13, 0)) { GoblinsPacified(3); rtrue; }
         print "~Malvo non manda nessuno. Bugiardo!~^"; MakeGroupHostile(noun); rtrue;
@@ -356,6 +395,7 @@ Mostro goblin_smilzo "goblin smilzo" refettorio
 
 [ BribeGoblins;
     if (~~GoblinsWary()) rfalse;
+    RevealToGoblins();
     if (p_gold < 10) "~Tutto qui? Neanche per una birra!~ (Servono almeno 10 monete d'oro.)";
     p_gold = p_gold - 10;
     print "Fai tintinnare dieci monete d'oro sul tavolo. Gli occhi dei goblin si illuminano.^";

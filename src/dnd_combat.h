@@ -304,9 +304,9 @@ Class Mostro
 
 [ DeathSave  r;
     if (p_cond & PC_STABILE) return;
-    print "^[Tiro salvezza contro la morte: d20 (";
+    print "^[Tiro salvezza contro la morte: ";
     r = D20Player();
-    print r, ")] ";
+    print "d20 (", r, ")] ";
     if (r == 20) {
         print "Venti naturale! Una scintilla di volontà ti riporta in piedi con 1 PF!^";
         p_hp = 1; p_cond = p_cond & (~PC_PRIVOSENSI) & (~PC_STABILE);
