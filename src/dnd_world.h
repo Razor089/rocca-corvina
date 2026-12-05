@@ -2,163 +2,14 @@
 !  dnd_world.h  -  "Le Segrete di Rocca Corvina": luoghi, oggetti, mostri
 ! ==========================================================================
 
-Attribute sicuro;
-
-Global turns_in_room = 0;
 Global puzzle_step = 0;
 Global puzzle_solved = 0;
 Global sigillo_intatto = 1;
 Global malvo_dead = 0;
-Global trap_found = 0;
-Global trap_done = 0;
 Global herbs_done = 0;
-Global goblins_talked = 0;
 
 
-Class Stanza
-  with cant_go "Non puoi andare da quella parte.",
-       done 0,
-  has  light;
 
-! ==================================================================
-!  Prova di Furtività all'arrivo in un luogo con nemici
-! ==================================================================
-[ StealthArmorAdv  o;
-    objectloop (o in player) if (o ofclass Armatura && o has worn && (o.ca_tipo == 3 || o == corazza_scaglie)) return -1;
-    return 0;
-];
-
-[ ArrivalStealth  o best tot adv n;
-    objectloop (o ofclass Mostro)
-        if (o in location && o has ostile && o.mhp > 0) { n++; if (o.mpp > best) best = o.mpp; }
-    if (n == 0) return;
-    if (sneaking == 0) {
-        objectloop (o ofclass Mostro) if (o in location && o has ostile) give o ~ignaro;
-        return;
-    }
-    adv = StealthArmorAdv();
-    print "^Avanzi furtivamente... ";
-    tot = CheckRoll(SK_FURTIVITA, adv);
-    if (tot >= best) {
-        objectloop (o ofclass Mostro) if (o in location && o has ostile) give o ignaro;
-        print " Nessuno si è accorto di te! Puoi attaccare con il vantaggio della sorpresa, oppure proseguire.^";
-    } else {
-        objectloop (o ofclass Mostro) if (o in location && o has ostile) give o ~ignaro;
-        print " Un rumore ti tradisce: ti hanno visto!^";
-    }
-];
-
-! ==================================================================
-!  OGGETTI DELL'EQUIPAGGIAMENTO (fuori scena all'inizio)
-! ==================================================================
-Arma spada_lunga "spada lunga"
-  with name 'spada' 'lunga',
-       dmg_n 1, dmg_d 8, dmg_t DT_TAGLIENTE, wprops WP_VERSATILE | WP_GUERRA, vers_d 10, mastery MA_PROSC
-  has  female;
-
-Arma ascia_bipenne "ascia bipenne"
-  with name 'ascia' 'bipenne',
-       dmg_n 1, dmg_d 12, dmg_t DT_TAGLIENTE, wprops WP_PESANTE | WP_DUEMANI | WP_GUERRA, mastery MA_DOPPIO
-  has  female;
-
-Arma asce_lancio "asce da lancio"
-  with name 'asce' 'ascia' 'accetta' 'accette' 'lancio',
-       dmg_n 1, dmg_d 6, dmg_t DT_TAGLIENTE, wprops WP_LEGGERA | WP_LANCIO, mastery MA_VESSAZIONE,
-       quanti 4, quanti_max 4
-  has  female pluralname;
-
-Arma spada_corta "spada corta"
-  with name 'spada' 'corta',
-       dmg_n 1, dmg_d 6, dmg_t DT_PERFORANTE, wprops WP_ACCURATA | WP_LEGGERA | WP_GUERRA, mastery MA_VESSAZIONE
-  has  female;
-
-Arma pugnale "pugnale"
-  with name 'pugnale',
-       dmg_n 1, dmg_d 4, dmg_t DT_PERFORANTE, wprops WP_ACCURATA | WP_LEGGERA | WP_LANCIO, mastery MA_GRAFFIO,
-       quanti 1, quanti_max 1;
-
-Arma arco_corto "arco corto"
-  with name 'arco' 'corto',
-       dmg_n 1, dmg_d 6, dmg_t DT_PERFORANTE, wprops WP_DISTANZA | WP_DUEMANI, mastery MA_VESSAZIONE;
-
-Arma mazza "mazza"
-  with name 'mazza',
-       dmg_n 1, dmg_d 6, dmg_t DT_CONTUNDENTE, wprops 0, mastery MA_PROSC
-  has  female;
-
-Arma bastone "bastone ferrato"
-  with name 'bastone' 'ferrato',
-       dmg_n 1, dmg_d 6, dmg_t DT_CONTUNDENTE, wprops WP_VERSATILE, vers_d 8, mastery MA_ROVESC;
-
-Arma balestra "balestra leggera"
-  with name 'balestra' 'leggera',
-       dmg_n 1, dmg_d 8, dmg_t DT_PERFORANTE, wprops WP_DISTANZA | WP_DUEMANI, mastery MA_LENTEZZA
-  has  female;
-
-Arma giavellotti "giavellotti"
-  with name 'giavellotti' 'giavellotto',
-       dmg_n 1, dmg_d 6, dmg_t DT_PERFORANTE, wprops WP_LANCIO, mastery MA_LENTEZZA,
-       quanti 4, quanti_max 4
-  has  pluralname;
-
-Arma martello "martello da guerra"
-  with name 'martello' 'guerra',
-       dmg_n 1, dmg_d 8, dmg_t DT_CONTUNDENTE, wprops WP_VERSATILE | WP_GUERRA, vers_d 10, mastery MA_SPINTA;
-
-Arma scimitarra "scimitarra"
-  with name 'scimitarra',
-       dmg_n 1, dmg_d 6, dmg_t DT_TAGLIENTE, wprops WP_ACCURATA | WP_LEGGERA | WP_GUERRA, mastery MA_GRAFFIO
-  has  female;
-
-Armatura cuoio "armatura di cuoio"
-  with name 'armatura' 'cuoio', ca_base 11, ca_dexmax (-1), ca_tipo 1
-  has  female;
-
-Armatura giaco_maglia "giaco di maglia"
-  with name 'giaco' 'maglia' 'armatura', ca_base 13, ca_dexmax 2, ca_tipo 2;
-
-Armatura corazza_scaglie "corazza di scaglie"
-  with name 'corazza' 'scaglie' 'armatura', ca_base 14, ca_dexmax 2, ca_tipo 2
-  has  female;
-
-Armatura cotta_maglia "cotta di maglia"
-  with name 'cotta' 'maglia' 'armatura', ca_base 16, ca_dexmax 0, ca_tipo 3
-  has  female;
-
-Object fiaccola "fiaccola"
-  with name 'fiaccola' 'torcia',
-       description [; if (self has light) "Una fiaccola accesa, che scoppietta."; "Una fiaccola spenta. (ACCENDI FIACCOLA)"; ],
-       after [;
-         SwitchOn: give self light; "Accendi la fiaccola: una luce calda e tremolante ti circonda.";
-         SwitchOff: give self ~light; "Spegni la fiaccola.";
-       ]
-  has  female switchable;
-
-Pozione pozione1 "pozione di guarigione"
-  with name 'pozione' 'guarigione' 'rossa',
-       description "Una fiala di liquido rosso. Ti fa recuperare 2d4+2 punti ferita (berla è un'azione bonus)."
-  has  female;
-
-Object simbolo_sacro "simbolo sacro"
-  with name 'simbolo' 'sacro',
-       description "Il simbolo del tuo dio, consumato dalle preghiere: ti serve per lanciare i tuoi incantesimi.";
-
-Object libro_incantesimi "libro degli incantesimi"
-  with name 'libro' 'incantesimi',
-       description "Il tuo libro degli incantesimi, fitto di formule e diagrammi. (Scrivi INCANTESIMI.)";
-
-Object strumenti_scasso "strumenti da scasso"
-  with name 'strumenti' 'scasso' 'grimaldelli' 'grimaldello',
-       description "Grimaldelli, uno specchietto e una lima sottile."
-  has  pluralname;
-
-Object strumenti_inventore "strumenti da inventore"
-  with name 'strumenti' 'inventore' 'attrezzi',
-       description "Pinze, ingranaggi e un focus arcano incastonato in un guanto di rame: il tuo laboratorio portatile."
-  has  pluralname;
-
-! ==================================================================
-!  1. IL SENTIERO
 ! ==================================================================
 Stanza sentiero "Sentiero sotto il monastero"
   with name 'sentiero',
@@ -199,7 +50,7 @@ Stanza cortile "Cortile in rovina"
            }
        ],
        cleared [;
-           if (self.done == 0 && (goblin_sentinella notin self || goblin_sentinella has morto)) { self.done = 1; print "^Il cortile è libero.^"; AddTriumph(); }
+           if (self.done == 0) { self.done = 1; print "^Il cortile è libero.^"; AddTriumph(); }
        ],
        n_to navata, e_to refettorio, w_to giardino, s_to sentiero;
 
@@ -210,34 +61,9 @@ Mostro goblin_sentinella "goblin di sentinella" cortile
        msaves (-1) 2 0 0 (-1) (-1),
        att_name "la scimitarra", att_bonus 4, att_n 1, att_d 6, att_dmg 2, att_type DT_TAGLIENTE,
        r_name "l'arco corto", r_bonus 4, r_n 1, r_d 6, r_dmg 2, r_type DT_PERFORANTE,
-       mturn [; return GoblinAI(self); ],
+       mfuga_agile 1, mmorale 1,
   has  ostile umanoide ignaro;
 
-[ GoblinsHere  o n;
-    objectloop (o ofclass Mostro) if (o in location && o has ostile && o.mhp > 0 && o.mcr == 0 && o hasnt nonmorto) n++;
-    return n;
-];
-
-[ GoblinAI m;
-    if (m.mhp <= 3 && GoblinsHere() == 1) {
-        print "getta l'arma e fugge urlando nel buio";
-        if (child(m)) { print ", perdendo per strada qualcosa"; while (child(m)) move child(m) to location; }
-        print "!^";
-        give m ~ostile; remove m;
-        rtrue;
-    }
-    if (m.mdist <= 5) {
-        if (m.mhp * 2 < m.mmaxhp && m.r_bonus) {
-            print "salta indietro con un balzo (Fuga agile: si disimpegna come azione bonus), poi ";
-            m.mdist = 30;
-            MonsterRanged(m);
-            rtrue;
-        }
-        rfalse;
-    }
-    if (m.r_bonus) { MonsterRanged(m); rtrue; }
-    rfalse;
-];
 
 ! ==================================================================
 !  3. IL REFETTORIO
@@ -249,40 +75,6 @@ Stanza refettorio "Refettorio"
                   rovesciati ingombrano il pavimento. Il camino è freddo. Una porta a nord conduce al
                   dormitorio dei monaci; a ovest torni al cortile.";
            new_line; rtrue;
-       ],
-       arrival [  o;
-           if (goblins_talked) return;
-           if (~~GoblinsWary()) return;
-           if (sneaking) {
-               print "^Due goblin sono chini sul tavolo, assorti in una partita a dadi. Avanzi senza fare rumore... ";
-               if (CheckRoll(SK_FURTIVITA, StealthArmorAdv()) >= 9) {
-                   give goblin_grasso ignaro; give goblin_smilzo ignaro;
-                   print " Non si sono accorti di te! Puoi coglierli di sorpresa (ATTACCA), sgattaiolare oltre
-                          verso nord, oppure farti avanti e parlare (INTIMIDISCI, PERSUADI, INGANNA, PAGA).^";
-                   return;
-               }
-               print " Uno sgabello scricchiola sotto il tuo piede.^";
-           }
-           give goblin_grasso ~ignaro; give goblin_smilzo ~ignaro;
-           objectloop (o ofclass Mostro) if (o in self && o has guardingo) {
-               print "^I due goblin balzano in piedi rovesciando i dadi. Quello grasso brandisce un coltellaccio:
-                      ~Ehi! Chi sei? Grisk non ha detto niente di visite!~^
-                      (Puoi PARLARE con loro, INTIMIDIRLI, PERSUADERLI, INGANNARLI, PAGARLI... oppure ATTACCARE.)^";
-               return;
-           }
-       ],
-       room_turn [  o;
-           if (goblins_talked || in_combat) return;
-           if (goblin_grasso has ignaro) { turns_in_room = 0; return; }
-           if (turns_in_room < 2) return;
-           objectloop (o ofclass Mostro) if (o in self && o has guardingo) {
-               print "^~Basta chiacchiere!~ ringhia il goblin grasso. I due si lanciano su di te!^";
-               MakeGroupHostile(o);
-               return;
-           }
-       ],
-       cleared [;
-           if (self.done == 0) { self.done = 1; AddTriumph(); }
        ],
        n_to dormitorio, w_to cortile;
 
@@ -297,7 +89,18 @@ Mostro goblin_grasso "goblin grasso" refettorio
        mhp 10, mmaxhp 10, mac 15, mspeed 30, mdist 20, mpp 9, minit 2,
        msaves (-1) 2 0 0 (-1) (-1),
        att_name "il coltellaccio", att_bonus 4, att_n 1, att_d 6, att_dmg 2, att_type DT_TAGLIENTE,
-       mturn [; return GoblinAI(self); ],
+       mfuga_agile 1, mmorale 1,
+       soc_saluto "I due goblin balzano in piedi rovesciando i dadi. Quello grasso brandisce un coltellaccio:
+           ~Ehi! Chi sei? Grisk non ha detto niente di visite!~",
+       soc_ira "~Basta chiacchiere!~ ringhia il goblin grasso. I due si lanciano su di te!",
+       soc_fuga "I goblin si guardano, impallidiscono, e se la danno a gambe dalla finestra.",
+       soc_info "~Va bene, va bene~ borbotta il goblin grasso. ~Noi siamo pagati per stare qui, mica per morire.
+           Il capo, Grisk, dorme di là, nel dormitorio: ha lui la chiave della sacrestia. Il prete pazzo,
+           Malvo, sta giù nella cripta con i suoi morti che camminano. Sotto l'altare della chiesa c'è un
+           passaggio, ma si apre solo con il trucco delle statue: prima la luce, dice lui, sempre prima la luce...~
+           I due tornano ai loro dadi, ignorandoti.",
+       soc_parla "~Te l'abbiamo già detto: Grisk di là, Malvo giù nella cripta. E prima la luce. Ora lasciaci giocare.~",
+       soc_cd_intim 13, soc_cd_pers 15, soc_cd_ingan 13, soc_prezzo 10,
        mdeath [; print "^Il goblin grasso stramazza sul tavolo, rovesciando l'ultimo boccale."; ],
   has  guardingo umanoide;
 
@@ -308,100 +111,9 @@ Mostro goblin_smilzo "goblin smilzo" refettorio
        msaves (-1) 2 0 0 (-1) (-1),
        att_name "la scimitarra", att_bonus 4, att_n 1, att_d 6, att_dmg 2, att_type DT_TAGLIENTE,
        r_name "l'arco corto", r_bonus 4, r_n 1, r_d 6, r_dmg 2, r_type DT_PERFORANTE,
-       mturn [; return GoblinAI(self); ],
+       mfuga_agile 1, mmorale 1,
   has  guardingo umanoide;
 
-[ GoblinsWary  o;
-    objectloop (o ofclass Mostro) if (o in location && o has guardingo) rtrue;
-    rfalse;
-];
-
-[ GoblinsPacified how;
-    goblins_talked = 1;
-    give goblin_grasso ~guardingo; give goblin_smilzo ~guardingo;
-    switch (how) {
-      1: print "^I goblin si guardano, impallidiscono, e se la danno a gambe dalla finestra, lasciando lì dadi e monete.^";
-         remove goblin_grasso; remove goblin_smilzo; p_gold = p_gold + 6;
-         print "(Raccogli 6 monete d'oro dal tavolo.)^";
-      2, 3: print "^~Va bene, va bene~ borbotta il goblin grasso. ~Noi siamo pagati per stare qui, mica per morire.
-         Il capo, Grisk, dorme di là, nel dormitorio: ha lui la chiave della sacrestia. Il prete pazzo,
-         Malvo, sta giù nella cripta con i suoi morti che camminano. Sotto l'altare della chiesa c'è un
-         passaggio, ma si apre solo con il trucco delle statue: prima la luce, dice lui, sempre prima la luce...~^
-         I due tornano ai loro dadi, ignorandoti.^";
-         give goblin_grasso ~ostile; give goblin_smilzo ~ostile;
-    }
-    if (refettorio.done == 0) { refettorio.done = 1; AddTriumph(); }
-];
-
-! Con i verbi senza complemento ("intimidirli") il bersaglio sono i goblin
-[ SocialTarget  o;
-    if (noun ofclass Mostro) return noun;
-    objectloop (o ofclass Mostro) if (o in location && o has guardingo) return o;
-    return 0;
-];
-
-! Se i goblin non ti avevano notato, ora ti vedono (resta guardinghi)
-[ RevealToGoblins;
-    if (goblin_grasso has ignaro || goblin_smilzo has ignaro) {
-        give goblin_grasso ~ignaro; give goblin_smilzo ~ignaro;
-        print "Esci dall'ombra. I due goblin balzano in piedi, rovesciando i dadi! ";
-    }
-];
-
-[ TalkGoblinsSub;
-    if (~~GoblinsWary()) rfalse;
-    RevealToGoblins();
-    "~Parla in fretta, umano!~ (Prova con INTIMIDISCI GOBLIN, PERSUADI GOBLIN, INGANNA GOBLIN o PAGA GOBLIN.)";
-];
-
-[ IntimidateSub;
-    noun = SocialTarget();
-    if (noun == 0) "Con chi?";
-    if (in_combat) "Non è il momento delle parole!";
-    if (noun has guardingo) {
-        RevealToGoblins();
-        print "Ti pianti davanti a loro e li fissi negli occhi. ";
-        if (SkillCheck(SK_INTIMIDIRE, 13, (p_cond & PC_IRA) ~= 0 || p_class == CL_BARBARO)) { GoblinsPacified(1); rtrue; }
-        print "~Ah! Ci vuole ben altro!~^"; MakeGroupHostile(noun); rtrue;
-    }
-    print_ret (The) noun, " non sembra disposto ad ascoltarti.";
-];
-
-[ PersuadeSub;
-    noun = SocialTarget();
-    if (noun == 0) "Con chi?";
-    if (in_combat) "Non è il momento delle parole!";
-    if (noun has guardingo) {
-        RevealToGoblins();
-        print "Alzi le mani in segno di pace e proponi di parlarne. ";
-        if (SkillCheck(SK_PERSUASIONE, 15, 0)) { GoblinsPacified(2); rtrue; }
-        print "~Bella storia. Peccato che Grisk ci paghi per bucare chi entra.~^"; MakeGroupHostile(noun); rtrue;
-    }
-    print_ret (The) noun, " non sembra disposto ad ascoltarti.";
-];
-
-[ DeceiveSub;
-    noun = SocialTarget();
-    if (noun == 0) "Con chi?";
-    if (in_combat) "Non è il momento delle parole!";
-    if (noun has guardingo) {
-        RevealToGoblins();
-        print "~Mi manda Fratello Malvo~ dici con aria seccata. ~E non ha tempo da perdere.~ ";
-        if (SkillCheck(SK_INGANNO, 13, 0)) { GoblinsPacified(3); rtrue; }
-        print "~Malvo non manda nessuno. Bugiardo!~^"; MakeGroupHostile(noun); rtrue;
-    }
-    print_ret (The) noun, " non sembra disposto ad ascoltarti.";
-];
-
-[ BribeGoblins;
-    if (~~GoblinsWary()) rfalse;
-    RevealToGoblins();
-    if (p_gold < 10) "~Tutto qui? Neanche per una birra!~ (Servono almeno 10 monete d'oro.)";
-    p_gold = p_gold - 10;
-    print "Fai tintinnare dieci monete d'oro sul tavolo. Gli occhi dei goblin si illuminano.^";
-    GoblinsPacified(2);
-    rtrue;
-];
 
 ! ==================================================================
 !  4. IL DORMITORIO (Grisk)
@@ -418,9 +130,6 @@ Stanza dormitorio "Dormitorio dei monaci"
                    print "^Un goblin più grosso degli altri, con un elmo cornuto, si alza dal trono di pellicce:
                           ~Io sono GRISK! E tu sei MORTO!~^";
            }
-       ],
-       cleared [;
-           if (self.done == 0 && (grisk notin self || grisk has morto)) { self.done = 1; AddTriumph(); }
        ],
        s_to refettorio;
 
@@ -449,8 +158,6 @@ Mostro grisk "Grisk, capo dei goblin" dormitorio
            print "^Grisk crolla con un ultimo ringhio. Al collo porta ancora una grossa chiave di ferro.";
        ],
   has  ostile umanoide proper;
-
-Class Chiave;
 
 Chiave chiave_sacrestia "chiave di ferro" grisk
   with name 'chiave' 'ferro',
@@ -633,34 +340,13 @@ Statua statua_silenzio "statua del monaco con il dito sulle labbra" navata
   with name 'statua' 'monaco' 'fra' 'dito' 'labbra' 'silenzio', ordine 3,
        description "Un monaco incappucciato si porta un dito alle labbra, invitando al silenzio.";
 
-Object porta_sacrestia "porta della sacrestia"
+Porta porta_sacrestia "porta della sacrestia"
   with name 'porta' 'sacrestia',
        description [; print "Una porta di quercia rinforzata con il ferro."; if (self has locked) " È chiusa a chiave."; new_line; rtrue; ],
        found_in navata sacrestia,
-       door_to [; if (location == navata) return sacrestia; return navata; ],
-       door_dir [; if (location == navata) return e_to; return w_to; ],
-       with_key chiave_sacrestia,
-       before [;
-         Attack:
-           if (self hasnt locked) "È già aperta.";
-           print "Prendi la rincorsa e ti scagli contro la porta. ";
-           if (SkillCheck(SK_ATLETICA, 17, 0)) { give self ~locked; give self open; "La serratura cede con uno schianto!"; }
-           print "Rimbalzi indietro con una spalla dolorante. ";
-           PlayerTakeDamage(1, DT_CONTUNDENTE); new_line; rtrue;
-         Unlock:
-           if (self hasnt locked) { if (self hasnt open) { give self open; "Non era chiusa a chiave: la apri."; } "È già aperta."; }
-           if (second == chiave_sacrestia) {
-               give self ~locked open;
-               "Infili la chiave di ferro nella serratura: gira con uno scatto secco. Spingi la porta, che si apre cigolando.";
-           }
-           if (second ofclass Chiave) "La chiave non entra nella serratura.";
-           if (second == strumenti_scasso) {
-               print "Armeggi con i grimaldelli nella serratura... ";
-               if (SkillCheck(SK_RAPIDITA, 15, 0)) { give self ~locked open; "Clic! La serratura cede e la porta si apre."; }
-               "La serratura resiste. Puoi riprovare.";
-           }
-       ],
-  has  scenery door openable lockable locked female;
+       lato_a navata, dir_a e_to, dir_b w_to,
+       with_key chiave_sacrestia, cd_scasso 15, cd_sfondare 17
+  has  locked;
 
 ! ==================================================================
 !  7. LA SACRESTIA
@@ -677,23 +363,6 @@ Object armadio "armadio" sacrestia
   with name 'armadio' 'armadi',
        description "Armadi pieni di paramenti tarlati.",
   has  static container openable;
-
-Class AcquaSanta
-  with name 'acqua' 'santa' 'fiala' 'fiale' 'santo',
-       plural "fiale di acqua santa",
-       description "Una fiala di acqua santa. Lanciala contro un non morto (LANCIA ACQUA SANTA CONTRO ...):
-           deve superare un TS su Destrezza o subire 2d8 danni radianti.",
-       lancio_speciale [ tgt n;
-           remove self;
-           print "Scagli la fiala di acqua santa contro ", (the) tgt, ". ";
-           t_attacked = 1;
-           if (tgt hasnt nonmorto) { print "Si infrange innocua: ", (the) tgt, " non è un non morto.^"; return; }
-           if (MonsterSave(tgt, DES, 8 + AbilMod(DES) + ProfBonus(), 0)) { print "La schiva!^"; return; }
-           n = Roll(2, 8);
-           print "L'acqua sfrigola sulla carne morta! ";
-           DamageMonster(tgt, n, DT_RADIANTE, 0); new_line;
-       ],
-  has  female;
 
 AcquaSanta acqua1 "fiala di acqua santa" armadio;
 AcquaSanta acqua2 "fiala di acqua santa" armadio;
@@ -720,27 +389,28 @@ Stanza cripta "Cripta superiore"
   with name 'cripta',
        description [;
            print "Una volta a botte, bassa e soffocante. Lungo le pareti si aprono decine di nicchie colme di ossa.";
-           if (scheletro1 in self && skeletons_awake == 0)
+           if (scheletro1 in self && scheletro1 has dormiente)
                print " In due nicchie più grandi giacciono due scheletri quasi intatti, con armi arrugginite tra le mani.";
            print " Una scala sale alla navata; a nord, uno stretto corridoio prosegue tra le ossa.^";
            rtrue;
        ],
        arrival [;
-           if (skeletons_awake || scheletro1 notin self) return;
-           give scheletro1 ignaro; give scheletro2 ignaro;
+           if (scheletro1 hasnt dormiente) return;
            if (PassivePerception() >= 12)
                print "^(Percezione passiva) Nelle orbite dei due scheletri brilla una debolissima luce verde. Non sono semplici ossa...^";
        ],
        room_turn [;
-           if (skeletons_awake || scheletro1 notin self || in_combat) return;
-           if (turns_in_room >= 2) WakeSkeletons();
+           if (scheletro1 hasnt dormiente || in_combat) return;
+           if (turns_in_room >= 2) WakeDormant(0);
        ],
-       cleared [;
-           if (self.done == 0) { self.done = 1; AddTriumph(); }
+       on_wake [ surprised;
+           if (surprised) rtrue;
+           print "^Uno scricchiolio secco riempie la cripta. Gli scheletri si sollevano dalle nicchie, le orbite accese di
+                  fuoco verde, e alzano le armi contro di te!^";
        ],
        u_to navata,
        n_to [;
-           if (skeletons_awake == 0 && scheletro1 in self) {
+           if (scheletro1 has dormiente) {
                if (sneaking) {
                    print "Scivoli lungo la parete, oltre le nicchie... ";
                    if (CheckRoll(SK_FURTIVITA, 0) >= 12) {
@@ -750,23 +420,15 @@ Stanza cripta "Cripta superiore"
                    }
                    print "^";
                }
-               WakeSkeletons();
+               WakeDormant(0); StartCombat();
                rtrue;
            }
            return ossario;
        ];
 
-[ WakeSkeletons;
-    skeletons_awake = 1;
-    print "^Uno scricchiolio secco riempie la cripta. Gli scheletri si sollevano dalle nicchie, le orbite accese di
-           fuoco verde, e alzano le armi contro di te!^";
-    give scheletro1 ~ignaro; give scheletro2 ~ignaro;
-    give scheletro1 ostile; give scheletro2 ostile;
-    StartCombat();
-];
 
 Mostro scheletro1 "scheletro arciere" cripta
-  with describe [; if (skeletons_awake == 0) rtrue; return self.Mostro::describe(); ],
+  with describe [; if (self has dormiente) rtrue; return self.Mostro::describe(); ],
        name 'scheletro' 'arciere' 'scheletri',
        description "Uno scheletro con un arco corto e una spada corta arrugginita.",
        mhp 13, mmaxhp 13, mac 14, mspeed 30, mdist 20, mpp 9, minit 2,
@@ -776,10 +438,10 @@ Mostro scheletro1 "scheletro arciere" cripta
        r_name "l'arco corto", r_bonus 5, r_n 1, r_d 6, r_dmg 3, r_type DT_PERFORANTE,
        mdeath [; print "^Lo scheletro si sfascia in un mucchio di ossa e polvere."; ],
        mresti "è ridotto a un mucchio di ossa e polvere",
-  has  nonmorto;
+  has  nonmorto dormiente;
 
 Mostro scheletro2 "scheletro monco" cripta
-  with describe [; if (skeletons_awake == 0) rtrue; return self.Mostro::describe(); ],
+  with describe [; if (self has dormiente) rtrue; return self.Mostro::describe(); ],
        name 'scheletro' 'monco' 'scheletri',
        description "Uno scheletro a cui manca il braccio sinistro. Nel destro stringe una spada corta.",
        mhp 9, mmaxhp 9, mac 14, mspeed 30, mdist 15, mpp 9, minit 2,
@@ -788,7 +450,7 @@ Mostro scheletro2 "scheletro monco" cripta
        att_name "la spada corta", att_bonus 5, att_n 1, att_d 6, att_dmg 3, att_type DT_PERFORANTE,
        mdeath [; print "^Lo scheletro monco crolla, e il suo teschio rotola ai tuoi piedi."; ],
        mresti "è ridotto a un mucchio di ossa",
-  has  nonmorto;
+  has  nonmorto dormiente;
 
 ! ==================================================================
 !  9. L'OSSARIO (trappola)
@@ -798,80 +460,23 @@ Stanza ossario "Corridoio dell'ossario"
        description [;
            print "Un corridoio stretto, con le pareti fatte di teschi e femori incastrati nella calce. Il pavimento
                   è lastricato di pietre quadrate";
-           if (trap_found && trap_done == 0) print "; una di esse, a metà corridoio, è leggermente rialzata: una piastra a pressione!";
+           if (piastra.trovata && piastra.risolta == 0) print "; una di esse, a metà corridoio, è leggermente rialzata: una piastra a pressione!";
            else print ".";
            print " A nord il corridoio prosegue verso una luce verdastra; a est una porta socchiusa;
                   a sud torni alla cripta.^";
            rtrue;
        ],
-       arrival [;
-           if (trap_done || trap_found) return;
-           if (PassivePerception() >= 13) {
-               trap_found = 1;
-               print "^(Percezione passiva) Ti fermi di colpo: una lastra del pavimento è leggermente sollevata, e nei
-                      teschi della parete ci sono dei fori sospetti. Una trappola!^";
-           }
-       ],
-       n_to [;
-           if (trap_done == 0) { if (~~PassTrap()) rtrue; }
-           return sigillo_sala;
-       ],
+       n_to sigillo_sala,
        e_to laboratorio,
        s_to cripta;
 
-[ PassTrap  n;
-    if (trap_found) {
-        print "Scavalchi con cautela la piastra a pressione. ";
-        if (SkillCheck(SK_ACROBAZIA, 10, 0)) { trap_done = 1; AddTriumph(); rtrue; }
-        print "Perdi l'equilibrio e il tuo piede sfiora la lastra! ";
-    } else print "Fai un passo e senti la lastra sotto i piedi abbassarsi con un clic! ";
-    trap_done = 1;
-    print "Dai fori tra i teschi schizzano dardi avvelenati!^";
-    if (PlayerSave(DES, 13, 0, 0)) print "Ti butti a terra e i dardi ti sibilano sopra la testa.^";
-    else {
-        n = Roll(2, 4);
-        PlayerTakeDamage(n, DT_PERFORANTE); new_line;
-        if (deadflag) rtrue;
-        if (~~PlayerSave(COS, 11, 0, DT_VELENO)) {
-            p_cond = p_cond | PC_AVVELENATO;
-            print "Il veleno ti brucia nelle vene: sei AVVELENATO (svantaggio ai tiri per colpire e alle prove) fino al prossimo riposo.^";
-        }
-    }
-    AddTriumph();
-    rtrue;
-];
-
-Object piastra "piastra a pressione" ossario
-  with name 'piastra' 'lastra' 'lastre' 'pietre' 'trappola' 'fori',
-       description [;
-           if (trap_done) "La trappola è scattata o disinnescata: non è più un pericolo.";
-           if (trap_found) "Una lastra rialzata collegata a un meccanismo nei muri. Puoi DISINNESCARE la trappola o SCAVALCARLA (andando a nord).";
-           print "Esamini con attenzione il pavimento... ";
-           if (SkillCheck(SK_INDAGARE, 13, 0)) { trap_found = 1; "Una delle lastre è una piastra a pressione! Nei teschi ci sono fori per i dardi."; }
-           "Ti sembra un normale pavimento di pietra.";
-       ],
-       before [;
-         Search: <<Examine self>>;
-       ],
-  has  static female concealed;
-
-[ SearchTrapsSub;
-    if (location == ossario) <<Examine piastra>>;
-    print "Ti guardi attorno con attenzione... ";
-    if (SkillCheck(SK_PERCEZIONE, 10, 0, 1)) "Non trovi trappole, qui.";
-    "Non noti nulla di sospetto.";
-];
-
-[ DisarmSub;
-    if (location ~= ossario || trap_done) "Non vedi trappole da disinnescare.";
-    if (trap_found == 0) "Non hai individuato nessuna trappola. (Prova a ESAMINARE il pavimento.)";
-    print "Infili una lama sottile sotto la lastra per bloccare il meccanismo. ";
-    if (SkillCheck(SK_RAPIDITA, 13, -(strumenti_scasso notin player))) {
-        trap_done = 1; print "Il meccanismo si blocca con un clic sommesso. Trappola disinnescata!^";
-        AddTriumph(); rtrue;
-    }
-    "Il meccanismo resiste. Meglio non insistere troppo... (puoi riprovare o scavalcare la piastra).";
-];
+Trappola piastra "piastra a pressione" ossario
+  with name 'fori' 'pietre',
+       trap_dir n_to, cd_perc 13, cd_disinnesco 13, cd_ts 13, ts_car DES,
+       dmg_n 2, dmg_d 4, dmg_t DT_PERFORANTE, cd_veleno 11,
+       testo_trovata "Ti fermi di colpo: una lastra del pavimento è leggermente sollevata, e nei teschi della
+           parete ci sono dei fori sospetti. Una trappola!",
+       testo_scatto "La lastra si abbassa con un clic: dai fori tra i teschi schizzano dardi avvelenati!";
 
 ! ==================================================================
 !  10. IL LABORATORIO
@@ -893,19 +498,7 @@ Object diario_malvo "diario di Malvo" laboratorio
             indebolirebbe! (Ottieni l'Ispirazione eroica.)";
        ];
 
-Object fuoco_alchimista "fuoco dell'alchimista" laboratorio
-  with name 'fuoco' 'alchimista' 'ampolla' 'bomba',
-       description "Un'ampolla di liquido appiccicoso che prende fuoco a contatto con l'aria. Lanciala contro un nemico:
-           se fallisce un TS su Destrezza subisce 1d4 danni da fuoco e continua a bruciare.",
-       lancio_speciale [ tgt;
-           remove self;
-           print "Scagli l'ampolla contro ", (the) tgt, "! ";
-           t_attacked = 1;
-           if (MonsterSave(tgt, DES, 8 + AbilMod(DES) + ProfBonus(), 0)) { print "Si scansa e l'ampolla si infrange contro il muro.^"; return; }
-           tgt.mcond = tgt.mcond | MC_INFIAMMATO;
-           print "Prende fuoco! ";
-           DamageMonster(tgt, random(4), DT_FUOCO, 0); new_line;
-       ];
+FuocoAlchimista fuoco_alchimista "fuoco dell'alchimista" laboratorio;
 
 Pozione pozione3 "pozione di guarigione" laboratorio
   with name 'pozione' 'guarigione' 'rossa',
@@ -954,6 +547,8 @@ Object sigillo "Sigillo Nero" sigillo_sala
        before [;
          Attack: return BreakSeal(1);
          Rub, Push, Turn, Touch: return BreakSeal(2);
+       ],
+       spezza [; return BreakSeal(2);
        ],
   has  static proper;
 
@@ -1069,27 +664,9 @@ Mostro zombi2 "secondo zombi"
        mresti "giace immobile, finalmente in pace",
   has  nonmorto;
 
-[ AddToInitiative m  i;
-    if (init_count >= 12) return;
-    for (i = init_count : i > cur_turn + 1 : i--) { init_list-->i = init_list-->(i-1); init_vals-->i = init_vals-->(i-1); }
-    init_list-->(cur_turn + 1) = m; init_vals-->(cur_turn + 1) = 0;
-    init_count++;
-];
 
-[ KillQuiet m;
-    m.mhp = 0;
-    give m ~ostile ~animate morto container open;
-    m.mcond = 0;
-];
 
 ! --- Bottino dei nemici ---------------------------------------------
-Class Monete
-  with name 'monete' 'moneta' 'oro' 'manciata',
-       valore 1,
-       description [; "Una manciata di monete: ", self.valore, " mo."; ],
-       before [; Take: remove self; p_gold = p_gold + self.valore; "Intaschi ", self.valore, " monete d'oro."; ]
-  has  female pluralname;
-
 Monete borsa_grisk "borsa di monete" grisk
   with name 'borsa' 'cuoio', valore 25,
        description "Una borsa di cuoio piena di monete: 25 mo."
@@ -1121,11 +698,8 @@ Object reliquia "Reliquia di San Corvo" sigillo_sala
        ],
   has  female proper;
 
-[ Victory;
+[ Epilogo;
     print "^^Risali le scale, attraversi la navata silenziosa e il cortile, e scendi lungo il sentiero verso
            Pietrabianca. All'alba le campane del villaggio suonano a festa: la Reliquia è tornata, e la notte
-           di Fratello Malvo è finita per sempre.^^";
-    print "Il viaggio di "; PrintPCName(); print ", ", (PrintSpeciesName) p_species, " ", (PrintClassName) p_class,
-          " di ", p_level, "° livello, si chiude con ", p_trionfi, " traguardi raggiunti e ", p_gold, " monete d'oro.^";
-    deadflag = 2;
+           di Fratello Malvo è finita per sempre.^";
 ];

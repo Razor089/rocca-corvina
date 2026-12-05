@@ -3,6 +3,24 @@
 !                 abilità, prove, tiri salvezza, stato del personaggio
 ! ==========================================================================
 
+Attribute sicuro;      ! stanza dove si può fare un riposo lungo
+Attribute dormiente;   ! mostro immobile finché non viene provocato
+Attribute pacifico;    ! creatura non ostile con cui si può parlare
+
+Default LONG_RESTS_MAX 1;
+
+! Proprietà opzionali che le stanze e gli oggetti dei giochi possono definire
+Property arrival;     ! routine chiamata quando il PG entra nella stanza
+Property room_turn;   ! routine chiamata a ogni turno nella stanza
+Property cleared;     ! routine chiamata quando un combattimento nella stanza finisce
+Property on_wake;     ! routine chiamata quando i mostri dormienti si animano
+Property magehand;    ! effetto dell'incantesimo Mano magica nella stanza
+Property usa;         ! effetto del comando USA su un oggetto
+Property spezza;      ! effetto del comando SPEZZA su un oggetto
+Property lancio_speciale; ! effetto quando l'oggetto viene lanciato contro un mostro
+
+Class Chiave;
+
 ! --- Caratteristiche ------------------------------------------------------
 Constant FOR = 0; Constant DES = 1; Constant COS = 2;
 Constant INT = 3; Constant SAG = 4; Constant CAR = 5;
@@ -82,7 +100,7 @@ Global in_combat = 0;   Global combat_round = 0; Global cur_turn = 0; Global ini
 Global t_action = 0;    Global t_bonus = 0;      Global t_reaction = 0; Global t_move = 0;
 Global t_attacked = 0;  Global t_sneak = 0;      Global t_savage = 0;   Global t_cleave = 0;
 Global t_frenzy = 0;    Global rage_ext = 0;     Global t_cannon = 0;   Global spirit_weapon = 0;
-Global conc_target = 0; Global poison_t = 0; Global last_room = 0; Global skeletons_awake = 0;   Global upcast_next = 0;  Global mastery_swap = 0;
+Global conc_target = 0; Global poison_t = 0; Global last_room = 0; Global turns_in_room = 0;   Global upcast_next = 0;  Global mastery_swap = 0;
 
 ! --- Riconoscimento dei nomi composti -----------------------------------
 ! Permette "martello da guerra", "fiala di acqua santa", "statua del santo

@@ -30,6 +30,9 @@ Class Mostro
        r_name 0, r_bonus 0, r_n 1, r_d 6, r_dmg 0, r_type DT_PERFORANTE,
        mcond 0, vex_t 0, trac_t 0, hold_dc 0, sleep_dc 0, minit 0,
        mturn 0, mdeath 0, mfortitude 0, mused 0, mresti 0,
+       mfuga_agile 0, mmorale 0,
+       soc_saluto 0, soc_ira 0, soc_info 0, soc_fuga 0, soc_parla 0,
+       soc_cd_intim 13, soc_cd_pers 15, soc_cd_ingan 13, soc_prezzo 0,
        describe [;
            if (self has morto) {
                new_line; print (The) self, " ";
@@ -75,12 +78,12 @@ Class Mostro
            if (self has morto) "Meglio lasciarlo dov'è. (Puoi PERQUISIRLO.)";
            "Non è il caso.";
          Tell, Ask, Answer, Order:
-           if (self has guardingo) { TalkGoblinsSub(); rtrue; }
+           if (SocialTalk(self)) rtrue;
            if (self has ostile) print_ret (The) self, " non ha nessuna intenzione di conversare.";
            print_ret (The) self, " non ha niente da dirti.";
        ],
        life [;
-         Give: if (self has guardingo) { BribeGoblins(); rtrue; }
+         Give: if (self has guardingo) { BribeWary(); rtrue; }
        ],
   has  animate;
 
@@ -201,7 +204,7 @@ Class Mostro
     while (o) {
         nxt = sibling(o);
         if (o ofclass Monete) { p_gold = p_gold + o.valore; print "  ", o.valore, " monete d'oro";
-            if (o == borsa_grisk) print " (in una borsa di cuoio)"; new_line; remove o; }
+            new_line; remove o; }
         else { move o to player; print "  ", (a) o, "^"; }
         n++;
         o = nxt;
@@ -470,7 +473,7 @@ Class Mostro
     new_line;
 ];
 
-[ StabilizedDefeat  o boss;
+[ StabilizedDefeat  o boss k;
     objectloop (o ofclass Mostro) if (o in location && o has ostile && o.mhp > 0 && o.mcr >= 2) boss = o;
     if (boss) {
         print "^Mentre giaci inerme, ", (the) boss, " si china su di te con un sorriso. Il tuo corpo
@@ -479,11 +482,14 @@ Class Mostro
     }
     print "^I tuoi avversari ti credono morto. Ti frugano nelle tasche, ridacchiando, poi se ne vanno.
            Riprendi i sensi un'ora dopo con 1 punto ferita, dolorante e con la borsa più leggera.^";
-    if (grisk in location && grisk has ostile) {
-        move chiave_sacrestia to location;
-        print "Nella fretta, Grisk lascia cadere una grossa chiave di ferro.^";
+    objectloop (o ofclass Mostro) if (o in location && o has ostile) {
+        objectloop (k in o) if (k ofclass Chiave) {
+            move k to location;
+            print "Nella fretta, ", (the) o, " lascia cadere ", (a) k, ".^";
+            break;
+        }
+        give o ~ostile; remove o;
     }
-    objectloop (o ofclass Mostro) if (o in location && o has ostile) { give o ~ostile; remove o; }
     p_hp = 1; p_cond = p_cond & (~PC_PRIVOSENSI) & (~PC_STABILE) & (~PC_PRONO);
     ds_succ = 0; ds_fail = 0; p_gold = p_gold / 2;
     EndCombat();
@@ -701,7 +707,26 @@ Class Mostro
     rfalse;
 ];
 
+! Creature con morale basso: l'ultima rimasta fugge quando è quasi morta
+[ AlliesStanding m  o n;
+    objectloop (o ofclass Mostro) if (o in location && o has ostile && o.mhp > 0 && o ~= m) n++;
+    return n;
+];
+
 [ DefaultMonsterAI m  i;
+    if (m.mmorale && m.mhp <= 3 && AlliesStanding(m) == 0) {
+        print "getta l'arma e fugge urlando nel buio";
+        if (child(m)) { print ", perdendo per strada qualcosa"; while (child(m)) move child(m) to location; }
+        print "!^";
+        give m ~ostile; remove m;
+        return;
+    }
+    if (m.mfuga_agile && m.mdist <= 5 && m.mhp * 2 < m.mmaxhp && m.r_bonus) {
+        print "salta indietro con un balzo (Fuga agile: si disimpegna come azione bonus), poi ";
+        m.mdist = 30;
+        MonsterRanged(m);
+        return;
+    }
     if (m.mdist > 5 && m.r_bonus) {
         MonsterRanged(m);
         return;

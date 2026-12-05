@@ -593,8 +593,8 @@ Array chosen --> 6;    ! appoggio per le scelte dei menu
 
 [ LongRestSub;
     if (in_combat || HostilesHere()) "Non puoi riposare con dei nemici attorno!";
-    if (location hasnt sicuro) "Questo luogo non è abbastanza sicuro per dormire otto ore. (Cerca un posto tranquillo: la sacrestia, per esempio, o il sentiero fuori dal monastero.)";
-    if (long_rest_done >= 1) "Hai già fatto un riposo lungo: il tempo stringe, e Fratello Malvo non aspetterà. Puoi ancora fare riposi brevi.";
+    if (location hasnt sicuro) "Questo luogo non è abbastanza sicuro per dormire otto ore. Cerca un posto tranquillo.";
+    if (long_rest_done >= LONG_RESTS_MAX) "Hai già riposato abbastanza: il tempo stringe. Puoi ancora fare riposi brevi.";
     long_rest_done++;
     if (aid_bonus) { p_maxhp = p_maxhp - aid_bonus; aid_bonus = 0; }
     p_cond = 0;

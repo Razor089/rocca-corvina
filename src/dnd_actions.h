@@ -259,15 +259,15 @@
     new_line;
 ];
 
-! Rende ostile un bersaglio che il PG decide di attaccare. Gli scheletri
-! dormienti restano "ignari": il PG li coglie di sorpresa.
+! Rende ostile un bersaglio che il PG decide di attaccare. Le creature
+! dormienti restano "ignare": il PG le coglie di sorpresa.
 [ Provoke tgt;
     if (tgt has ostile) rtrue;
     if (tgt has guardingo) { give tgt ostile; MakeGroupHostile(tgt); rtrue; }
-    if (tgt == scheletro1 or scheletro2) {
-        skeletons_awake = 1;
-        give scheletro1 ostile ignaro; give scheletro2 ostile ignaro;
-        print "Prima che gli scheletri possano alzarsi, li cogli di sorpresa!^";
+    if (tgt has pacifico) { give tgt ostile ~pacifico; MakeGroupHostile(tgt); rtrue; }
+    if (tgt has dormiente) {
+        print "Prima che possano reagire, li cogli di sorpresa!^";
+        WakeDormant(1);
         rtrue;
     }
     rfalse;

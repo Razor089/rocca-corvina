@@ -48,7 +48,11 @@ La cartella `lib` contiene la libreria 6/11 e INFIT 2.5 (vedi `lib/README.md`), 
 | `dnd_actions.h` | Azioni del PG: attacco con armi, padronanze, azioni standard, privilegi di classe e di specie |
 | `dnd_spells.h` | Classe `Incantesimo`, slot, comando `LANCIA`, 28 incantesimi |
 | `dnd_char.h` | Creazione del personaggio, avanzamento per traguardi, scheda, riposi |
-| `dnd_world.h` | Le 11 stanze, oggetti, mostri, enigma, trappola, boss |
+| `dnd_mondo.h` | Kit generico per costruire avventure: classi `Stanza`, `Porta`, `Trappola`, `Forziere`, `Monete`, `AcquaSanta`, `FuocoAlchimista`, mostri guardinghi/dormienti/pacifici, sistema sociale, equipaggiamento base, `Victory()` |
+| `dnd_main.h` | Ciclo di gioco generico: riga di stato, `TimePasses`, `GamePreRoutine`, verbi d'uso (usa, scassina, spezza, parla, paga, aiuto) |
+| `dnd_grammar.h` | Grammatica italiana del motore (va incluso dopo `ItalianG`) |
+| `dnd_motore.h` | Include unico del motore: un'avventura nuova fa `Include "dnd_motore.h";`, poi le sue stanze, poi `Include "ItalianG"; Include "dnd_grammar.h";` |
+| `dnd_world.h` | Solo i contenuti di Rocca Corvina: le 11 stanze, oggetti, mostri, enigma, boss, `Epilogo` |
 
 Per aggiungere un mostro basta un oggetto della classe `Mostro` con le sue statistiche (`mhp`, `mac`, `att_bonus`, `att_n`/`att_d`/`att_dmg`, `msaves`…). Il comportamento speciale va in `mturn`, come fanno `GoblinAI` e Fratello Malvo.
 
