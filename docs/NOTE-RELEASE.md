@@ -1,3 +1,9 @@
+## Novità della 1.1.0
+
+- **Si possono rompere le cose.** `ROMPI ARMADIO` (o FORZA, SFONDA, SFASCIA) tenta una prova di Forza (Atletica), una volta sola: se riesce l'armadio della sacrestia va in pezzi e il contenuto cade a terra, ma le fiale e la pozione possono rompersi.
+- Il **piede di porco** dà vantaggio alle prove di Forza dove si può fare leva, come nelle regole 2024.
+- L'arrivo nella prima stanza e nelle stanze buie appena illuminate ora si legge subito; niente conversazioni durante il combattimento.
+
 ## Come giocare
 
 Scarica lo zip per il tuo sistema, scompattalo e avvia l'app: l'avventura è già incorporata, non serve installare altro.

@@ -362,6 +362,8 @@ Stanza sacrestia "Sacrestia"
 Object armadio "armadio" sacrestia
   with name 'armadio' 'armadi',
        description "Armadi pieni di paramenti tarlati.",
+       cd_rompere 10, rompi_tentato 0, rompi_rumore 1,
+       testo_rotto "Le ante tarlate cedono con uno schianto e l'armadio crolla in un mucchio di assi e paramenti.",
   has  static container openable;
 
 AcquaSanta acqua1 "fiala di acqua santa" armadio;

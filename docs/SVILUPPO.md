@@ -51,7 +51,7 @@ La cartella `lib` contiene la libreria 6/11 e INFIT 2.5 (vedi `lib/README.md`), 
 | `dnd_sottoclassi.h` | Livelli 1-6, le 28 sottoclassi, Attacco extra, slot fino al 3° livello, 5 incantesimi di 2°-3° livello. Costanti per l'avventura: `LIVELLO_INIZIALE` (livello di partenza), `AVANZAMENTO` (0 traguardi, 1 tappe, 2 fisso) e `TRAG_L2`…`TRAG_L6` (traguardi per livello). Tappe: proprietà `livello_su` di stanze (1 all'arrivo, 2 quando superata), mostri e oggetti, o la routine `SaliDiLivello()`; `traguardi` di una stanza ne regola il valore |
 | `dnd_info.h` | Comando `INFO`: voci su caratteristiche, abilità, regole, condizioni, privilegi, sottoclassi, specie, talenti, padronanze, più incantesimi ed equipaggiamento |
 | `dnd_mondo.h` | Kit generico per costruire avventure: classi `Stanza`, `Porta`, `Trappola`, `Forziere`, `Monete`, `AcquaSanta`, `FuocoAlchimista`, mostri guardinghi/dormienti/pacifici, sistema sociale, equipaggiamento base, `Victory()` |
-| `dnd_main.h` | Ciclo di gioco generico: riga di stato, `TimePasses`, `GamePreRoutine`, verbi d'uso (usa, scassina, spezza, parla, paga, aiuto) |
+| `dnd_main.h` | Ciclo di gioco generico: riga di stato, `TimePasses`, `GamePreRoutine`, verbi d'uso (usa, scassina, spezza, rompi/forza gli oggetti distruttibili, parla, paga, aiuto) |
 | `dnd_grammar.h` | Grammatica italiana del motore (va incluso dopo `ItalianG`) |
 | `dnd_motore.h` | Include unico del motore: un'avventura nuova fa `Include "dnd_motore.h";`, poi le sue stanze, poi `Include "ItalianG"; Include "dnd_grammar.h";` |
 | `dnd_world.h` | Solo i contenuti di Rocca Corvina: le 11 stanze, oggetti, mostri, enigma, boss, `Epilogo` |
@@ -110,7 +110,7 @@ Per aggiungere un mostro basta un oggetto della classe `Mostro` con le sue stati
 - **Dormitorio:** Grisk ha la chiave della sacrestia. Sulla rastrelliera c'è un martello da guerra.
 - **Giardino:** puoi `RACCOGLIERE LE ERBE` e prendere la fiala d'argento dal pozzo (`SCENDI NEL POZZO` o `LANCIA MANO MAGICA`).
 - **Navata:** `PREMI` le statue nell'ordine **lanterna → libro → monaco**.
-- **Sacrestia:** la apri con la chiave, `SCASSINA PORTA` o `SFONDA PORTA`. Dentro trovi acqua santa, una pozione e il diario. È il posto giusto per il riposo lungo.
+- **Sacrestia:** la apri con la chiave, `SCASSINA PORTA` o `SFONDA PORTA`. Dentro trovi acqua santa, una pozione e il diario. È il posto giusto per il riposo lungo. L'armadio si può anche sfasciare (`ROMPI ARMADIO`, prova di Atletica CD 10, un solo tentativo): le fiale e la pozione hanno il 50% di probabilità di rompersi.
 - **Cripta:** gli scheletri sono vulnerabili ai danni contundenti.
 - **Ossario:** `CERCA TRAPPOLE`, poi `DISINNESCA` o scavalca andando a nord.
 - **Laboratorio:** il diario di Malvo rivela il punto debole del rito e ti dà l'Ispirazione eroica.
