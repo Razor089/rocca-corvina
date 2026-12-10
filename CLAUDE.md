@@ -3,6 +3,16 @@
 Avventura testuale in **Inform 6 + INFIT 2.5** (Glulx) con le regole della **quinta edizione 2024**, eroe in solitaria.
 Autore: Nemo (Davide). Si scrive e si risponde **in italiano**, in modo conciso e diretto; onestà tecnica prima del consenso.
 
+## Prima configurazione (cloni git affiancati)
+I due repository vanno clonati **uno accanto all'altro** nella stessa cartella (es. `MyProjects`), perché il motore si sincronizza tra i due:
+```bash
+git clone https://github.com/Razor089/forgia-avventure.git Forgia
+git clone https://github.com/Razor089/rocca-corvina.git RoccaCorvina
+```
+Se le cartelle `Forgia` o `RoccaCorvina` esistono già ma non sono cloni git (non contengono `.git`), rinominarle prima
+(es. `Forgia-vecchio`) e clonare da capo; non mescolare file. La cartella `Forgia-prove` contiene solo build scaricate: non toccarla.
+Per lavorare sui due repo nella stessa sessione: aprire Claude Code in `Forgia` e aggiungere l'altro con `/add-dir ../RoccaCorvina`.
+
 ## Struttura
 - `src/rocca.inf` — file principale; `src/dnd_world.h` — stanze, oggetti, PNG della Rocca.
 - `src/dnd_*.h` — **motore D&D condiviso con Forgia** (`Razor089/forgia-avventure`, cartella `motore/`): core, char, combat, items,
