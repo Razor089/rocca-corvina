@@ -1,0 +1,29 @@
+# Le Segrete di Rocca Corvina — istruzioni per Claude Code
+
+Avventura testuale in **Inform 6 + INFIT 2.5** (Glulx) con le regole della **quinta edizione 2024**, eroe in solitaria.
+Autore: Nemo (Davide). Si scrive e si risponde **in italiano**, in modo conciso e diretto; onestà tecnica prima del consenso.
+
+## Struttura
+- `src/rocca.inf` — file principale; `src/dnd_world.h` — stanze, oggetti, PNG della Rocca.
+- `src/dnd_*.h` — **motore D&D condiviso con Forgia** (`Razor089/forgia-avventure`, cartella `motore/`): core, char, combat, items,
+  mondo, actions, grammar, main, info, avanzati. **Ogni modifica al motore va copiata identica nell'altro repo.**
+- `lib/inform611`, `lib/infit25` — librerie Inform e italiana (non modificarle).
+- `lectrote/` — file per le app Lectrote (Windows/macOS) costruite dalla CI; `lectrote/package.json` porta la versione.
+- `docs/` — `SVILUPPO.md` (soluzione e note), `NOTE-RELEASE.md` (testo delle release, sezione "Novità" in cima).
+- `strumenti/` — bot di prova e harness Python (vedi `strumenti/LEGGIMI.md`).
+
+## Compilare e provare
+```bash
+inform6 -G -Cu '$DICT_WORD_SIZE=12' +language_name=italian +include_path=src/,lib/inform611/,lib/infit25/ src/rocca.inf rocca.ulx
+```
+(su Windows c'è `compila.bat`). Regressione obbligatoria dopo ogni modifica al motore: `strumenti/bot.py <1-7> 1` per le 7 classi,
+i risultati devono restare quelli di riferimento in `strumenti/LEGGIMI.md` (salvo cambi voluti, da spiegare).
+
+## Regole di contenuto
+- **Solo contenuti dell'SRD 5.2.1 (CC-BY 4.0)** nel repository pubblico. Classi, sottoclassi e privilegi fuori dall'SRD (es. Artefice)
+  sono reinterpretazioni originali, senza testi ufficiali. Mai usare "Dungeons & Dragons" come marchio: si dice "compatibile con la quinta edizione".
+- Restare fedeli alle regole 2024 (PHB/DMG/SRD): CD standard 5/10/15/20/25/30, vantaggio/svantaggio, azioni in combattimento.
+
+## Release
+Si pubblica una **release GitHub con un nuovo tag `vX.Y.Z`** (aggiornare prima `lectrote/package.json` e `docs/NOTE-RELEASE.md`):
+la CI (`.github/workflows/release.yml`) compila e allega le app Windows/macOS e il `.ulx`.
