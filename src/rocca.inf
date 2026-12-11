@@ -1,11 +1,11 @@
 !% -G
 !% -Cu
 !% $DICT_WORD_SIZE=12
-!% +language_name=italian
+!% +language_name=forgialingua
 ! ==========================================================================
 !  LE SEGRETE DI ROCCA CORVINA
 !  Avventura testuale in solitaria con le regole di D&D 5.5 (2024)
-!  Inform 6 + libreria 6/11 + INFIT 2.5 - piattaforma Glulx
+!  Inform 6 + libreria 6.12 + Forgia Lingua - piattaforma Glulx
 ! ==========================================================================
 
 Constant Story "LE SEGRETE DI ROCCA CORVINA";
@@ -18,12 +18,10 @@ Constant NO_SCORE;
 Constant MANUAL_PRONOUNS;
 
 Replace DrawStatusLine;
-Replace LanguageToInformese;
 
-Include "Parser";
+Include "parser";
 
-Include "VerbLib";
-Include "Replace";
+Include "verblib";
 
 Include "dnd_motore.h";
 Include "dnd_world.h";
@@ -47,5 +45,5 @@ Include "dnd_world.h";
     print "^^Il sole sta tramontando quando raggiungi il sentiero che porta al monastero...^";
 ];
 
-Include "ItalianG";
+Include "forgialinguag";
 Include "dnd_grammar.h";

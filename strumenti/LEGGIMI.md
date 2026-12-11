@@ -10,7 +10,7 @@ make GLKINCLUDEDIR=../cheapglk GLKLIBDIR=../cheapglk GLKMAKEFILE=Make.cheapglk
 export GLULXE=$PWD/glulxe
 
 # compila il gioco
-inform6 -G -Cu '$DICT_WORD_SIZE=12' +language_name=italian +include_path=src/,lib/inform611/,lib/infit25/ src/rocca.inf rocca.ulx
+inform6 -G -Cu '$DICT_WORD_SIZE=12' +language_name=forgialingua +include_path=src/,lib/inform612/,lib/forgialingua/ src/rocca.inf rocca.ulx
 ```
 
 - `bot.py <classe 1-7> <seed>`: gioca la Rocca fino in fondo con una classe. Riferimento (seed 1) su cui confrontare ogni modifica al motore:
