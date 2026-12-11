@@ -31,11 +31,11 @@ Scrivi `AIUTO` nel gioco per tutti i comandi e `INFO <argomento>` per sapere cos
 
 ## Per sviluppatori
 
-Il gioco è scritto in **Inform 6** con la libreria 6/11 e **INFIT 2.5** (libreria italiana), per piattaforma **Glulx**.
+Il gioco è scritto in **Inform 6** con la libreria 6.12.8 e **Forgia Lingua** (libreria italiana), per piattaforma **Glulx**.
 
 ```
 src/              sorgenti del gioco (rocca.inf + moduli dnd_*.h)
-lib/              librerie Inform 6/11 e INFIT 2.5 (vedi lib/README.md)
+lib/              libreria Inform 6.12.8 e Forgia Lingua (vedi lib/README.md)
 lectrote/         configurazione dell'app autonoma (Lectrote)
 docs/SVILUPPO.md  struttura del codice, regole implementate, soluzione
 ```
@@ -43,7 +43,7 @@ docs/SVILUPPO.md  struttura del codice, regole implementate, soluzione
 **Compilare** (Inform 6.36 o successivo):
 
 ```
-inform6 -G -Cu $DICT_WORD_SIZE=12 +language_name=italian +include_path=src/,lib/inform611/,lib/infit25/ src/rocca.inf rocca.ulx
+inform6 -G -Cu $DICT_WORD_SIZE=12 +language_name=forgialingua +include_path=src/,lib/inform612/,lib/forgialingua/ src/rocca.inf rocca.ulx
 ```
 
 Su Windows c'è `compila.bat`.
@@ -61,7 +61,7 @@ GitHub Actions compila il gioco con Inform 6.44, costruisce le app per Windows e
 
 - Gioco: Nemo (Davide).
 - Interprete delle app: [Lectrote](https://github.com/erkyrath/lectrote) di Andrew Plotkin (licenza MIT), con il motore Glulx Quixe.
-- Inform Library 6/11 © Graham Nelson; INFIT 2.5 © Giovanni Riccardi (vedi `lib/`).
+- Inform Library 6.12.8 © Graham Nelson, David Griffith e altri (Artistic License 2.0); Forgia Lingua © Cosimo Davide Viggiano (MIT). Vedi `lib/`.
 - This work includes material from the System Reference Document 5.2.1 ("SRD 5.2.1") by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode.
 - L'Artefice non fa parte dell'SRD: nel gioco è una reinterpretazione originale delle sue meccaniche, senza testi ufficiali.
 

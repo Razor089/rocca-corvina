@@ -1,9 +1,8 @@
-# Librerie di terze parti
+# Librerie
 
-Queste librerie sono incluse **senza modifiche** perché servono a compilare il gioco.
-
-- `inform611/` — Inform Library 6/11, Copyright Graham Nelson 1993-2004 (vedi `readme.txt`).
-- `infit25/` — INFIT 2.5, libreria italiana per Inform, Copyright (c) 1997-2004 Giovanni Riccardi.
-  Ridistribuita gratuitamente e invariata secondo le condizioni di `copyright.txt`.
-  L'unica differenza rispetto all'archivio originale è il nome del file `Italian.h`,
-  rinominato `italian.h` perché il compilatore lo cerca in minuscolo sui sistemi Linux/macOS.
+- `inform612/` — Inform Library 6.12.8 (Graham Nelson, David Griffith e altri), inclusa senza modifiche.
+  Licenza: Artistic License 2.0 oppure la licenza tradizionale di Inform (vedi `COPYING` e `ARTISTIC`).
+  Ci sono solo i file che servono: `parser.h`, `verblib.h`, `linklpa.h`, `infglk.h`, `infix.h`, `version.h`
+  (al posto di `english.h` e `grammar.h` ci sono quelli di Forgia Lingua).
+- `forgialingua/` — Forgia Lingua, libreria italiana per Inform 6.12, © 2026 Cosimo Davide Viggiano, licenza MIT.
+  È una copia di `motore/forgialingua` del repository di Forgia (vedi `forgialingua/LEGGIMI.md`).

@@ -1,6 +1,6 @@
 # Le Segrete di Rocca Corvina — istruzioni per Claude Code
 
-Avventura testuale in **Inform 6 + INFIT 2.5** (Glulx) con le regole della **quinta edizione 2024**, eroe in solitaria.
+Avventura testuale in **Inform 6.12 + Forgia Lingua** (Glulx) con le regole della **quinta edizione 2024**, eroe in solitaria.
 Autore: Nemo (Davide). Si scrive e si risponde **in italiano**, in modo conciso e diretto; onestà tecnica prima del consenso.
 
 ## Prima configurazione (cloni git affiancati)
@@ -17,14 +17,15 @@ Per lavorare sui due repo nella stessa sessione: aprire Claude Code in `Forgia` 
 - `src/rocca.inf` — file principale; `src/dnd_world.h` — stanze, oggetti, PNG della Rocca.
 - `src/dnd_*.h` — **motore D&D condiviso con Forgia** (`Razor089/forgia-avventure`, cartella `motore/`): core, char, combat, items,
   mondo, actions, grammar, main, info, avanzati. **Ogni modifica al motore va copiata identica nell'altro repo.**
-- `lib/inform611`, `lib/infit25` — librerie Inform e italiana (non modificarle).
+- `lib/inform612` — libreria Inform 6.12.8 (non modificarla). `lib/forgialingua` — libreria italiana Forgia Lingua (MIT),
+  **copia di `Forgia/motore/forgialingua`**: si modifica in Forgia e si copia identica qui.
 - `lectrote/` — file per le app Lectrote (Windows/macOS) costruite dalla CI; `lectrote/package.json` porta la versione.
 - `docs/` — `SVILUPPO.md` (soluzione e note), `NOTE-RELEASE.md` (testo delle release, sezione "Novità" in cima).
 - `strumenti/` — bot di prova e harness Python (vedi `strumenti/LEGGIMI.md`).
 
 ## Compilare e provare
 ```bash
-inform6 -G -Cu '$DICT_WORD_SIZE=12' +language_name=italian +include_path=src/,lib/inform611/,lib/infit25/ src/rocca.inf rocca.ulx
+inform6 -G -Cu '$DICT_WORD_SIZE=12' +language_name=forgialingua +include_path=src/,lib/inform612/,lib/forgialingua/ src/rocca.inf rocca.ulx
 ```
 (su Windows c'è `compila.bat`). Regressione obbligatoria dopo ogni modifica al motore: `strumenti/bot.py <1-7> 1` per le 7 classi,
 i risultati devono restare quelli di riferimento in `strumenti/LEGGIMI.md` (salvo cambi voluti, da spiegare).

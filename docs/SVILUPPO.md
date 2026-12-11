@@ -1,7 +1,7 @@
 # Le Segrete di Rocca Corvina
 
 Avventura testuale in solitaria con le regole di **Dungeons & Dragons 2024 (5.5)**.
-È scritta in **Inform 6** con la libreria standard **6/11** e **INFIT 2.5** (libreria italiana) e gira su piattaforma **Glulx**.
+È scritta in **Inform 6** con la libreria standard **6.12.8** e **Forgia Lingua** (libreria italiana) e gira su piattaforma **Glulx**.
 
 Un monaco rinnegato, Fratello Malvo, ha rubato la Reliquia di San Corvo e si è rintanato con dei goblin mercenari nel monastero in rovina di Rocca Corvina. Il tuo eroe sale da solo a riprenderla.
 
@@ -24,7 +24,7 @@ Il compilatore Mac che hai in `D:\Interactive Fiction\Inform\Lib\Base` (PowerPC)
 Mettilo nella cartella del progetto (o nel PATH) e lancia `compila.bat`. Il comando completo è:
 
 ```
-inform6 -G -Cu $DICT_WORD_SIZE=12 +language_name=italian +include_path=src\,lib\inform611\,lib\infit25\ src\rocca.inf rocca.ulx
+inform6 -G -Cu $DICT_WORD_SIZE=12 +language_name=forgialingua +include_path=src\,lib\inform612\,lib\forgialingua\ src\rocca.inf rocca.ulx
 ```
 
 Servono tutte e tre le opzioni:
@@ -33,9 +33,9 @@ Servono tutte e tre le opzioni:
 |---|---|
 | `-G` | Compila per Glulx: lo Z-code sarebbe troppo piccolo per il motore di regole. |
 | `-Cu` | I sorgenti sono in UTF-8, quindi le accentate escono corrette. |
-| `$DICT_WORD_SIZE=12` | INFIT definisce verbi lunghi come `ricominciare` e `arrampicati`. Con i 9 caratteri di default i compilatori moderni segnalano "due definizioni diverse" e si fermano. |
+| `$DICT_WORD_SIZE=12` | Il motore e Forgia Lingua usano verbi lunghi come `arrampicati` e `trascrizione`. Con i 9 caratteri di default parole diverse verrebbero confuse. |
 
-La cartella `lib` contiene la libreria 6/11 e INFIT 2.5 (vedi `lib/README.md`), così il progetto è autosufficiente.
+La cartella `lib` contiene la libreria 6.12.8 e Forgia Lingua (vedi `lib/README.md`), così il progetto è autosufficiente.
 
 ## Struttura del codice
 
@@ -52,8 +52,8 @@ La cartella `lib` contiene la libreria 6/11 e INFIT 2.5 (vedi `lib/README.md`), 
 | `dnd_info.h` | Comando `INFO`: voci su caratteristiche, abilità, regole, condizioni, privilegi, sottoclassi, specie, talenti, padronanze, più incantesimi ed equipaggiamento |
 | `dnd_mondo.h` | Kit generico per costruire avventure: classi `Stanza`, `Porta`, `Trappola`, `Forziere`, `Monete`, `AcquaSanta`, `FuocoAlchimista`, mostri guardinghi/dormienti/pacifici, sistema sociale, equipaggiamento base, `Victory()` |
 | `dnd_main.h` | Ciclo di gioco generico: riga di stato, `TimePasses`, `GamePreRoutine`, verbi d'uso (usa, scassina, spezza, rompi/forza gli oggetti distruttibili, parla, paga, aiuto) |
-| `dnd_grammar.h` | Grammatica italiana del motore (va incluso dopo `ItalianG`) |
-| `dnd_motore.h` | Include unico del motore: un'avventura nuova fa `Include "dnd_motore.h";`, poi le sue stanze, poi `Include "ItalianG"; Include "dnd_grammar.h";` |
+| `dnd_grammar.h` | Grammatica italiana del motore (va incluso dopo `forgialinguag`) |
+| `dnd_motore.h` | Include unico del motore: un'avventura nuova fa `Include "dnd_motore.h";`, poi le sue stanze, poi `Include "forgialinguag"; Include "dnd_grammar.h";` |
 | `dnd_world.h` | Solo i contenuti di Rocca Corvina: le 11 stanze, oggetti, mostri, enigma, boss, `Epilogo` |
 
 Per aggiungere un mostro basta un oggetto della classe `Mostro` con le sue statistiche (`mhp`, `mac`, `att_bonus`, `att_n`/`att_d`/`att_dmg`, `msaves`…). Il comportamento speciale va in `mturn`, come fanno `GoblinAI` e Fratello Malvo.
