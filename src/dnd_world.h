@@ -601,6 +601,7 @@ Mostro malvo "Fratello Malvo" sigillo_sala
        mhp 27, mmaxhp 27, mac 12, mspeed 30, mdist 40, mpp 11, minit 2, mcr 2,
        msaves (-1) 2 1 4 2 0,
        att_name "il pugnale", att_bonus 4, att_n 1, att_d 4, att_dmg 2, att_type DT_PERFORANTE,
+       testo_sconfitta "Mentre giaci inerme, Fratello Malvo si china su di te con un sorriso. Il tuo corpo diventerà il primo servitore del suo nuovo esercito...",
        r_name "un dardo d'ombra", r_bonus 5, r_n 2, r_d 6, r_dmg 0, r_type DT_NECROTICO,
        mused2 0, mused3 0,
        mturn [;
