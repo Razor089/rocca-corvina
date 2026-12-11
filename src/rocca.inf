@@ -18,6 +18,7 @@ Constant NO_SCORE;
 Constant MANUAL_PRONOUNS;
 
 Replace DrawStatusLine;
+Replace LanguageToInformese;
 
 Include "Parser";
 
