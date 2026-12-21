@@ -1,8 +1,11 @@
-## Novità della 1.1.0
+## Novità della 1.2.0
 
-- **Si possono rompere le cose.** `ROMPI ARMADIO` (o FORZA, SFONDA, SFASCIA) tenta una prova di Forza (Atletica), una volta sola: se riesce l'armadio della sacrestia va in pezzi e il contenuto cade a terra, ma le fiale e la pozione possono rompersi.
-- Il **piede di porco** dà vantaggio alle prove di Forza dove si può fare leva, come nelle regole 2024.
-- L'arrivo nella prima stanza e nelle stanze buie appena illuminate ora si legge subito; niente conversazioni durante il combattimento.
+- **Un italiano più naturale.** Il gioco usa ora Forgia Lingua, la nuova libreria italiana (MIT) sulla libreria Inform 6.12.8: capisce frasi come `voglio esaminare il pozzo`, `puoi aprire la porta?`, `lo esamino`, `chiedi a … di …`, e i nuovi verbi come `siediti`.
+- **Si guarda meglio la scena.** I dettagli citati nelle descrizioni si possono esaminare, e le cose in vista sono nominate subito.
+- **Artefice completo**, con tutti i suoi incantesimi e le infusioni; `INFONDI` accetta le parole che seguono.
+- **Pozioni e trappole.** Le pozioni uguali si contano insieme, dopo averne bevuta una il turno prosegue come deve, e una trappola già trovata si può esaminare.
+- **Porte.** Davanti a una porta chiusa che nessuna delle tue chiavi apre, il gioco lo dice e propone di sfondarla, invece di chiedere quale chiave usare.
+- Molte piccole correzioni alle regole 2024 (unto, a terra, dialoghi, oggetti ai personaggi).
 
 ## Come giocare
 
