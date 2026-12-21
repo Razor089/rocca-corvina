@@ -30,7 +30,7 @@ class Game:
 
     def cmd(self, c):
         out = self._cmd(c)
-        while self.alive() and self.out.endswith('> ') and 'RICOMINCIARE' not in self.out:
+        while self.alive() and self.out.endswith('> ') and 'RICOMINCIA' not in self.out:
             self.log.write('[menu->1]\n')
             self.p.stdin.write(b'1\n'); self.p.stdin.flush(); self.out = self.read()
         return self.out
@@ -133,7 +133,7 @@ def play(cls, seed, quick='1', species='3'):
              'n', 'e', 'leggi diario', 'prendi tutto', 'w', 'n', 'FIGHT', 'prendi reliquia']
     if cls == 5: steps.insert(0, 'lancia armatura magica')
     for s in steps:
-        if not g.alive() or 'RICOMINCIARE' in g.out: break
+        if not g.alive() or 'RICOMINCIA' in g.out: break
         if s == 'FIGHT':
             if in_combat(g.out) or 'sì/no' in g.out[-200:]:
                 ok = fight(g, cls)

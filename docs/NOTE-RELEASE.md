@@ -1,11 +1,6 @@
-## Novità della 1.2.0
+## Novità della 1.2.1
 
-- **Un italiano più naturale.** Il gioco usa ora Forgia Lingua, la nuova libreria italiana (MIT) sulla libreria Inform 6.12.8: capisce frasi come `voglio esaminare il pozzo`, `puoi aprire la porta?`, `lo esamino`, `chiedi a … di …`, e i nuovi verbi come `siediti`.
-- **Si guarda meglio la scena.** I dettagli citati nelle descrizioni si possono esaminare, e le cose in vista sono nominate subito.
-- **Artefice completo**, con tutti i suoi incantesimi e le infusioni; `INFONDI` accetta le parole che seguono.
-- **Pozioni e trappole.** Le pozioni uguali si contano insieme, dopo averne bevuta una il turno prosegue come deve, e una trappola già trovata si può esaminare.
-- **Porte.** Davanti a una porta chiusa che nessuna delle tue chiavi apre, il gioco lo dice e propone di sfondarla, invece di chiedere quale chiave usare.
-- Molte piccole correzioni alle regole 2024 (unto, a terra, dialoghi, oggetti ai personaggi).
+- **Fine partita.** La domanda finale indica le parole che il gioco accetta davvero: «Scrivi RICOMINCIA per una nuova partita, CARICA per riprendere una partita salvata o ESCI per uscire». Prima chiedeva «RICOMINCIARE, CARICARE o USCIRE», e scrivendo «uscire» il gioco non capiva.
 
 ## Come giocare
 
