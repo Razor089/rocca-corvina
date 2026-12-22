@@ -1,6 +1,7 @@
-## Novità della 1.2.2
+## Novità della 1.2.3
 
-- **Iniziativa.** Il motore tiene in ordine fino a 32 combattenti (prima 12) e non va più oltre lo spazio disponibile. Le partite della Rocca non cambiano: il motore resta identico a quello di Forgia.
+- **Testi.** I messaggi di combattimento concordano con il genere della creatura (per esempio «convinta di averti finito»).
+- **Motore** allineato a quello di Forgia 0.29.0. Le partite della Rocca non cambiano.
 
 ## Come giocare
 
