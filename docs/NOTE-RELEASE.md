@@ -1,6 +1,6 @@
-## Novità della 1.2.1
+## Novità della 1.2.2
 
-- **Fine partita.** La domanda finale indica le parole che il gioco accetta davvero: «Scrivi RICOMINCIA per una nuova partita, CARICA per riprendere una partita salvata o ESCI per uscire». Prima chiedeva «RICOMINCIARE, CARICARE o USCIRE», e scrivendo «uscire» il gioco non capiva.
+- **Iniziativa.** Il motore tiene in ordine fino a 32 combattenti (prima 12) e non va più oltre lo spazio disponibile. Le partite della Rocca non cambiano: il motore resta identico a quello di Forgia.
 
 ## Come giocare
 
