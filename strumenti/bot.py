@@ -56,6 +56,9 @@ COMBAT_CMDS = {
     5: ['lancia dardo incantato', 'lancia dardo di fuoco'],
     6: ['attacca'],
     7: ['crea cannone', 'attacca'],
+    8: ['lancia marchio del cacciatore', 'attacca'],
+    9: ['lancia sortilegio', 'lancia deflagrazione occulta'],
+    10: ['attacca'],
 }
 
 def used_potions(used):
@@ -86,6 +89,9 @@ def fight(g, cls, maxturns=60):
                 used.add('pozione'); g.cmd('bevi pozione di guarigione'); acc += g.out; continue
             if cls == 7 and 'spara' not in used:
                 g.cmd('spara'); used.add('spara'); acc += g.out; continue
+            if cls == 10:
+                g.cmd('assalto'); acc += g.out
+                if "Ti resta l'azione bonus" not in g.out[-300:]: continue
             g.cmd('passa'); acc += g.out; continue
         if not in_combat(acc):
             return True

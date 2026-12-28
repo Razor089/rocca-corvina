@@ -49,6 +49,8 @@ La cartella `lib` contiene la libreria 6.12.8 e Forgia Lingua (vedi `lib/README.
 | `dnd_spells.h` | Classe `Incantesimo`, slot, comando `LANCIA`, 28 incantesimi (altri 5 in `dnd_sottoclassi.h`) |
 | `dnd_char.h` | Creazione del personaggio, scheda, riposi |
 | `dnd_sottoclassi.h` | Livelli 1-6, le 28 sottoclassi, Attacco extra, slot fino al 3° livello, 5 incantesimi di 2°-3° livello. Costanti per l'avventura: `LIVELLO_INIZIALE` (livello di partenza), `AVANZAMENTO` (0 traguardi, 1 tappe, 2 fisso) e `TRAG_L2`…`TRAG_L6` (traguardi per livello). Tappe: proprietà `livello_su` di stanze (1 all'arrivo, 2 quando superata), mostri e oggetti, o la routine `SaliDiLivello()`; `traguardi` di una stanza ne regola il valore |
+| `dnd_classi.h` | Ranger, warlock e monaco: privilegi 1-6, 12 sottoclassi, suppliche occulte, punti concentrazione, i loro incantesimi e le voci di `INFO`. Le altre parti del motore li chiamano con funzioni `…Classi()` |
+| `dnd_magici.h` | Classe `Magico` (proprietà `mg_*`, dichiarate in `dnd_core.h`): scheda, sintonia, bonus passivi, cariche ed effetti con `USA`. Si aggiunge agli altri oggetti con `class Magico`. La Rocca non ne contiene, ma il modulo è condiviso con Forgia |
 | `dnd_info.h` | Comando `INFO`: voci su caratteristiche, abilità, regole, condizioni, privilegi, sottoclassi, specie, talenti, padronanze, più incantesimi ed equipaggiamento |
 | `dnd_mondo.h` | Kit generico per costruire avventure: classi `Stanza`, `Porta`, `Trappola`, `Forziere`, `Monete`, `AcquaSanta`, `FuocoAlchimista`, mostri guardinghi/dormienti/pacifici, sistema sociale, equipaggiamento base, `Victory()` |
 | `dnd_main.h` | Ciclo di gioco generico: riga di stato, `TimePasses`, `GamePreRoutine`, verbi d'uso (usa, scassina, spezza, rompi/forza gli oggetti distruttibili, parla, paga, aiuto) |
@@ -62,7 +64,7 @@ Per aggiungere un mostro basta un oggetto della classe `Mostro` con le sue stati
 
 **Personaggio**
 - **Specie:** Umano, Elfo, Nano, Halfling, Dragonide, Orco, con i loro tratti 2024.
-- **Classi, livelli 1-3:** Barbaro, Chierico, Guerriero, Ladro, Mago, Paladino, Artefice.
+- **Classi, livelli 1-6:** Barbaro, Chierico, Guerriero, Ladro, Mago, Paladino, Artefice, Ranger, Warlock, Monaco.
 - **Sottoclassi al 3° livello:** Cammino del Berserker, Dominio della Vita, Campione, Furfante, Evocatore, Giuramento di Devozione, Artigliere.
 - **Background:** Accolito, Contadino, Criminale, Saggio, Soldato, con +2/+1 alle caratteristiche, talento d'origine e abilità.
 - **Talenti d'origine:** Aggressore Selvaggio, Allerta, Robusto, Iniziato alla Magia (chierico/mago).
