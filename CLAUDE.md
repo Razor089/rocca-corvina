@@ -27,7 +27,7 @@ Per lavorare sui due repo nella stessa sessione: aprire Claude Code in `Forgia` 
 ```bash
 inform6 -G -Cu '$DICT_WORD_SIZE=12' +language_name=forgialingua +include_path=src/,lib/inform612/,lib/forgialingua/ src/rocca.inf rocca.ulx
 ```
-(su Windows c'è `compila.bat`). Regressione obbligatoria dopo ogni modifica al motore: `strumenti/bot.py <1-7> 1` per le 7 classi,
+(su Windows c'è `compila.bat`). Regressione obbligatoria dopo ogni modifica al motore: `strumenti/bot.py <1-10> 1` per le 10 classi,
 i risultati devono restare quelli di riferimento in `strumenti/LEGGIMI.md` (salvo cambi voluti, da spiegare).
 
 ## Regole di contenuto
